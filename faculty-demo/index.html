@@ -160,7 +160,10 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .facbox li{margin:4px 0}
 .seatbtn.off{cursor:default;opacity:.55}
 .seatbtn.off:hover{border-color:transparent;border-top-color:var(--c);background:var(--inset)}
-#marcusSeat{box-shadow:0 0 0 3px var(--marcus)}
+.seatbtn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--c)}
+#sc41 .say{margin:6px 0}
+.askblk{margin-top:10px}
+.askblk .chosen{margin-top:10px}
 .lab41{font-size:.78rem;letter-spacing:.1em;font-weight:700;color:var(--label);margin:20px 0 0}
 .note41{font-size:.85rem;color:var(--label);margin:8px 0 0}
 .q41{font-weight:700;color:var(--ink-h);margin:14px 0 10px}
@@ -215,7 +218,7 @@ a.btn{text-decoration:none;display:inline-block}
       <h1 id="h0">Same team, two courses</h1>
       <p class="lede">Both courses use the same Bridgewell team and the MAP-IT framework. ALH 4101 spots chronic-disease risk across a community. ALH 4105 takes that risk to one patient and into each student’s own plan. Five stops, about five minutes.</p>
       <ul class="map">
-        <li><b>1 · ALH 4101</b> Spot the risk in a community with Marcus.</li>
+        <li><b>1 · ALH 4101</b> Spot the risk in a community, one team member at a time.</li>
         <li><b>2 · ALH 4105</b> Same team, now a family. Carmen hasn’t enrolled.</li>
         <li><b>3 · Decide</b> One real question from Module 8. You vote.</li>
         <li><b>4 · Hub</b> The student makes the decision their own, with evidence.</li>
@@ -231,23 +234,16 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s1" aria-labelledby="h41">
   <p class="eyebrow">STOP 1 OF 5 · ALH 4101 · LIFESTYLE AND CHRONIC DISEASE (ASSESS)</p>
   <h2 id="h41">Spot the risk in the community</h2>
-  <p class="lede" style="font-size:1rem">“Chronic disease doesn’t begin with a diagnosis. It begins with patterns.” In each ALH 4101 simulation, students step into the Bridgewell team’s experiences, recognize subtle clues, and assess what they mean for long-term health in the community.</p>
+  <p class="lede" style="font-size:1rem">“Chronic disease doesn’t begin with a diagnosis — it begins with patterns.” Students step into each Bridgewell team member’s experience, recognize subtle clues, and begin assessing what they mean for long-term health in the community.</p>
   <p class="lab41">CLICK A TEAM MEMBER TO BEGIN</p>
   <div class="seats" role="group" aria-label="Bridgewell team">
-    <div class="seatbtn off" style="--c:var(--alicia)"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></div>
-    <div class="seatbtn off" style="--c:var(--nova)"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></div>
-    <div class="seatbtn off" style="--c:var(--jordan)"><img src="../assets/jordan.png" alt=""><b>Jordan</b><span>Nutritionist</span></div>
-    <button type="button" class="seatbtn" id="marcusSeat" style="--c:var(--marcus)" aria-expanded="false" aria-controls="m41"><img src="../assets/marcus.png" alt=""><b>Marcus</b><span>CMA · start here</span></button>
-    <div class="seatbtn off" style="--c:var(--elena)"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></div>
+    <button type="button" class="seatbtn" data-sc="alicia" style="--c:var(--alicia)" aria-pressed="false" aria-controls="sc41"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></button>
+    <button type="button" class="seatbtn" data-sc="nova" style="--c:var(--nova)" aria-pressed="false" aria-controls="sc41"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></button>
+    <button type="button" class="seatbtn" data-sc="jordan" style="--c:var(--jordan)" aria-pressed="false" aria-controls="sc41"><img src="../assets/jordan.png" alt=""><b>Jordan</b><span>Nutritionist</span></button>
+    <button type="button" class="seatbtn" data-sc="marcus" style="--c:var(--marcus)" aria-pressed="false" aria-controls="sc41"><img src="../assets/marcus.png" alt=""><b>Marcus</b><span>CMA</span></button>
+    <button type="button" class="seatbtn" data-sc="elena" style="--c:var(--elena)" aria-pressed="false" aria-controls="sc41"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></button>
   </div>
-  <p class="note41">Every team member has a scenario in the course. For the demo, sit with Marcus.</p>
-  <div class="lens" id="m41" hidden>
-    <p class="lab">MARCUS · URGENT CARE</p>
-    <p class="say">“I see patients who come in for small issues — headaches, stomach bugs, minor injuries — but the patterns underneath worry me. People working double shifts, skipping meals, sleeping 4–5 hours, relying on energy drinks, and putting off follow-up care because they can’t miss work. Individually, these habits don’t seem urgent. But together, they’re early warning signs for long-term problems like hypertension, diabetes, and chronic stress-related conditions.”</p>
-    <p class="q41">Which early warning sign is MOST important for Marcus to assess further?</p>
-    <div class="choices" id="c41"></div>
-    <div id="fb41" hidden tabindex="-1"></div>
-  </div>
+  <div class="lens" id="sc41" hidden tabindex="-1" aria-live="polite"></div>
   <div class="row">
     <a class="btn ghost" id="lensLink" hidden target="_blank" rel="noopener">▶ See it in ALH 4101 (Rise)</a>
     <button class="btn" type="button" data-go="2">Now one patient, in ALH 4105 →</button>
@@ -485,25 +481,38 @@ a.btn{text-decoration:none;display:inline-block}
   }
   document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(+b.getAttribute("data-go"));});
 
-  // 4101: Marcus scenario (ALH 4101 Lifestyle and Chronic Disease)
+  // 4101: Lifestyle and Chronic Disease simulation (text from the Storyline file)
   if(LENS_URL){var ll=$("lensLink");ll.href=LENS_URL;ll.hidden=false;}
-  var C41=[
-    {t:"Chronic sleep deprivation linked to work stress and irregular schedules",ok:true,fb:"Consistently poor sleep tied to high stress is a major early predictor for cardiovascular and metabolic disease."},
-    {t:"Preference for energy drinks",ok:false,fb:"Not quite. The energy drinks are a symptom of the pattern; the sleep loss and stress underneath carry the long-term risk."},
-    {t:"The number of urgent care visits",ok:false,fb:"Not quite. Visit frequency matters, but here the underlying lifestyle pattern is more telling."}
-  ];
-  $("marcusSeat").addEventListener("click",function(){var m=$("m41");m.hidden=false;this.setAttribute("aria-expanded","true");$("c41").querySelector(".choice").focus();});
-  C41.forEach(function(c,i){
-    var bt=document.createElement("button");bt.type="button";bt.className="choice";bt.setAttribute("data-l","ABC"[i]);
-    bt.innerHTML='<span class="sr">Option '+"ABC"[i]+': </span>';bt.appendChild(document.createTextNode(c.t));
-    bt.addEventListener("click",function(){
-      var f=$("fb41");f.hidden=false;f.className="chosen "+(c.ok?"ok":"no");f.innerHTML="";
-      var v=document.createElement("span");v.className="verdict";v.textContent=c.ok?"✓ CORRECT":"✗ NOT QUITE";
-      var t=document.createElement("span");t.textContent=c.fb.replace(/^Not quite\.\s*/,"");f.appendChild(v);f.appendChild(t);
-      if(c.ok){var k=document.createElement("p");k.className="take";k.style.marginBottom="0";k.textContent="You selected the key early warning sign affecting long-term health risk.";f.appendChild(k);}
-      live.textContent=(c.ok?"Correct. ":"Not quite. ")+c.fb;f.focus();
+  var SC={"alicia": {"name": "Alicia Reyes, PTA", "intro": ["My older adult patients often tell me their mobility is ‘about the same,’ but once we start working, I see subtle changes — shorter walking distances, slower turns, trouble getting up from chairs, and hesitation on stairs.", "These early changes are warning signs for chronic conditions like arthritis progression, diabetes complications, and cardiovascular decline. Most don’t report these issues because they think it’s just ‘normal aging.’"], "q": "Which subtle sign should Alicia treat as an early chronic disease risk indicator?", "c": [{"t": "Reduced walking speed and increased hesitation with stairs over time.", "ok": true, "fb": "Exactly — gait speed and stair hesitation are strong early indicators of mobility decline and chronic condition risk."}, {"t": "Occasional soreness after exercise.", "ok": false, "fb": "Not quite. Normal soreness isn’t enough on its own.", "fu": {"q": "What should Alicia assess to better understand the underlying causes?", "c": [{"t": "Pain levels, balance, strength, and changes in daily routines over time.", "ok": true, "fb": "Yes — functional changes tied to daily activity reveal early chronic disease trends."}, {"t": "Wearing older footwear.", "ok": false, "fb": "Not quite. Footwear contributes to comfort, not an early clinical warning sign."}, {"t": "Favorite activities.", "ok": false, "fb": "Not exactly — personal interests don’t reveal underlying mobility decline."}]}}, {"t": "Favorite activities.", "ok": false, "fb": "Not exactly — personal interests don’t reveal underlying mobility decline.", "fu": {"q": "Which community-level data would help identify where mobility decline is most common?", "c": [{"t": "Neighborhood walkability and fall-related ER visits by census tract.", "ok": true, "fb": "Right — walkability + fall data reveals where mobility risk clusters."}, {"t": "Housing prices.", "ok": false, "fb": "Not quite. Housing prices don’t indicate mobility decline."}, {"t": "Local weather patterns.", "ok": false, "fb": "Not quite. Weather patterns won’t pinpoint functional risk clusters."}]}}]}, "nova": {"name": "Nova Patel, RDH", "intro": ["I’m seeing more early gum inflammation and enamel breakdown in kids and adults. At first, it looks like mild gingivitis — but the pattern behind it worries me. Families relying on sugary quick foods, kids with untreated dry mouth from dehydration, adults skipping cleanings due to cost or time.", "Early gum inflammation is one of the first visible indicators of chronic inflammation, poor nutrition, unmanaged stress, and sometimes poorly controlled blood sugar."], "q": "Which early sign is MOST important for Nova to note as a chronic disease risk indicator?", "c": [{"t": "Early gum inflammation consistent with poor nutrition or unstable blood sugar levels.", "ok": true, "fb": "Right — early signs in the mouth often point to larger systemic concerns."}, {"t": "A recent missed dental appointment.", "ok": false, "fb": "Not quite — a missed appointment isn’t the strongest systemic signal.", "fu": {"q": "What should Nova assess next to understand the risk?", "c": [{"t": "Diet patterns, hydration, access to dental care, and any symptoms of blood sugar instability.", "ok": true, "fb": "Right — early signs in the mouth often point to larger systemic concerns."}, {"t": "Their dental insurance provider.", "ok": false, "fb": "Not quite. Insurance provider doesn’t indicate underlying health patterns."}, {"t": "Whether they prefer mint or cinnamon toothpaste.", "ok": false, "fb": "Not exactly — toothpaste flavor isn’t clinically relevant."}]}}, {"t": "Occasional flossing inconsistency.", "ok": false, "fb": "Not quite.", "fu": {"q": "Which community-level data would help identify broader oral–chronic disease trends?", "c": [{"t": "School lunch nutritional reports and community diabetes prevalence data.", "ok": true, "fb": "Yes — nutrition patterns + chronic disease prevalence reveal community-level risk."}, {"t": "Average dental whitening purchases.", "ok": false, "fb": "Not quite. Whitening purchases don’t reflect disease risk."}, {"t": "Traffic patterns.", "ok": false, "fb": "Not quite. Traffic patterns have no relevance here."}]}}]}, "jordan": {"name": "Jordan Kim, Nutritionist", "intro": ["More families I work with show early signs of chronic disease risk — fatigue, irregular meals, relying on fast food between jobs, dehydration, and limited access to fresh produce. These habits aren’t about ‘bad choices’ — they’re about low time, high stress, and limited options.", "When these patterns continue, they set the stage for obesity, diabetes, and heart disease years down the line."], "q": "Which early warning sign should Jordan prioritize?", "c": [{"t": "Irregular meals due to work schedule and limited food access, leading to fatigue and cravings for high-calorie foods.", "ok": true, "fb": "Exactly — irregular eating driven by structural barriers is a powerful early predictor of chronic disease."}, {"t": "Not taking multivitamins.", "ok": false, "fb": "Not quite. Vitamin habits matter, but they aren’t the strongest early warning sign.", "fu": {"q": "What should Jordan assess next?", "c": [{"t": "Food access, grocery options, work schedules, stress, and hydration patterns over time.", "ok": true, "fb": "Right. You pinpointed the lifestyle pattern that drives early metabolic and chronic disease risk."}, {"t": "Whether they like cooking.", "ok": false, "fb": "Not quite. This doesn’t reveal the structural patterns Jordan is concerned about."}, {"t": "Favorite dessert.", "ok": false, "fb": "Not quite — food preference alone doesn’t explain early disease risk."}]}}, {"t": "Drinking flavored water.", "ok": false, "fb": "Not quite. Flavored water doesn’t meaningfully predict chronic disease.", "fu": {"q": "Which data source best supports identifying food-access-driven chronic disease risk?", "c": [{"t": "Food desert maps paired with community obesity/diabetes trends by ZIP code.", "ok": true, "fb": "Exactly. You pinpointed the lifestyle pattern that drives early metabolic and chronic disease risk."}, {"t": "Yelp reviews of supermarkets.", "ok": false, "fb": "Not quite. Yelp reviews can’t map community health risk."}, {"t": "WhatsApp group chats.", "ok": false, "fb": "Not quite. Chat activity won’t identify food-access-driven disease trends."}]}}]}, "marcus": {"name": "Marcus Collins, CMA", "intro": ["I see patients who come in for small issues — headaches, stomach bugs, minor injuries — but the patterns underneath worry me. People working double shifts, skipping meals, sleeping 4–5 hours, relying on energy drinks, and putting off follow-up care because they can’t miss work.", "Individually, these habits don’t seem urgent. But together, they’re early warning signs for long-term problems like hypertension, diabetes, and chronic stress-related conditions. I’m seeing these clues in younger patients every month."], "q": "Which early warning sign is MOST important for Marcus to assess further?", "c": [{"t": "Chronic sleep deprivation linked to work stress and irregular schedules.", "ok": true, "fb": "Consistently poor sleep tied to high stress is a major early predictor for cardiovascular and metabolic disease."}, {"t": "Preference for energy drinks.", "ok": false, "fb": "Not quite. Energy drinks contribute, but they’re a symptom — not the root issue.", "fu": {"q": "What should Marcus assess next to understand this risk more fully?", "c": [{"t": "Work schedule, stress level, and sleep patterns over time.", "ok": true, "fb": "Right — chronic disease assessment starts with patterns over time, not isolated metrics."}, {"t": "BMI alone.", "ok": false, "fb": "Not quite. BMI alone doesn’t reveal the underlying lifestyle pattern."}, {"t": "Whether they drink coffee.", "ok": false, "fb": "Not quite. This isn’t a clinically relevant factor for early warning signs."}]}}, {"t": "The number of urgent care visits.", "ok": false, "fb": "Not quite. Visit frequency matters, but here the underlying lifestyle pattern is more telling.", "fu": {"q": "Which data source would BEST support identifying this pattern across the community?", "c": [{"t": "Community health survey data on sleep, work schedules, and stress levels by neighborhood.", "ok": true, "fb": "Yes — population-level survey data helps map chronic stress patterns tied to working conditions."}, {"t": "Hospital budget reports.", "ok": false, "fb": "Not quite. Budget data doesn’t show where lifestyle-related risks cluster."}, {"t": "Social media posts about fatigue.", "ok": false, "fb": "Not quite — this doesn’t reflect true community-level chronic stress patterns."}]}}]}, "elena": {"name": "Elena Petrova, Respiratory Therapist", "intro": ["The air outside has looked like this all week — yellow haze and that ‘poor air quality’ alert flashing on everyone’s phones. In the clinic, I’ve noticed more patients with asthma flare-ups, especially those with diabetes or heart conditions.", "I checked the EPA dashboard — air pollution levels here have been above recommended limits for three straight days. I know I can’t change the air, but there has to be a way to help patients stay safe when alerts like this happen."], "q": "Which early sign is MOST important for Elena to treat as a chronic respiratory risk indicator?", "c": [{"t": "Persistent mild wheezing and shortness of breath during daily activities over time.", "ok": true, "fb": "Exactly. You selected the symptom pattern that reflects an emerging chronic respiratory risk."}, {"t": "A dislike of humid weather.", "ok": false, "fb": "Not quite. Personal weather preferences don’t show respiratory risk.", "fu": {"q": "What should Elena assess next?", "c": [{"t": "Home conditions, environmental exposures, stress levels, and symptom patterns over time.", "ok": true, "fb": "Right — chronic disease assessment starts with patterns over time."}, {"t": "Morning vs night person preference.", "ok": false, "fb": "Not quite. Morning/evening preference doesn’t inform respiratory assessment."}, {"t": "Shoe size.", "ok": false, "fb": "Not quite. Shoe size has no connection to lung health."}]}}, {"t": "Sneezing during allergy season.", "ok": false, "fb": "Not quite — this is seasonal, not an early chronic sign.", "fu": {"q": "Which data would best help identify environmental respiratory risk across Bridgewell?", "c": [{"t": "Housing quality inspections, mold reports, and asthma-related ER visits by neighborhood.", "ok": true, "fb": "Right — housing and air exposures plus asthma ER visits show where respiratory risk concentrates."}, {"t": "Airbnb reviews.", "ok": false, "fb": "Not quite. Tourist lodging reviews won’t map respiratory disease patterns."}, {"t": "Local bike trail maps.", "ok": false, "fb": "Not quite. Trail maps don’t identify where respiratory risk concentrates."}]}}]}};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function ask(box,q,choices,level){
+    var wrap=el("div","askblk");wrap.appendChild(el("p","q41",(level?"Follow-up: ":"")+q));
+    var list=el("div","choices");var fb=el("div");fb.hidden=true;fb.tabIndex=-1;
+    choices.forEach(function(c,i){
+      var bt=el("button","choice");bt.type="button";bt.setAttribute("data-l","ABC"[i]);
+      var sr=el("span","sr","Option "+"ABC"[i]+": ");bt.appendChild(sr);bt.appendChild(document.createTextNode(c.t));
+      bt.addEventListener("click",function(){
+        var nx=wrap.nextSibling;while(nx){var n2=nx.nextSibling;box.removeChild(nx);nx=n2;}
+        fb.hidden=false;fb.className="chosen "+(c.ok?"ok":"no");fb.innerHTML="";
+        fb.appendChild(el("span","verdict",c.ok?"✓ CORRECT":"✗ NOT QUITE"));
+        fb.appendChild(el("span",null,c.fb.replace(/^Not quite[\.\s—-]*/,"").replace(/^Not exactly[\s—-]*/,"")||"Let’s look at this another way."));
+        live.textContent=(c.ok?"Correct. ":"Not quite. ")+c.fb;
+        if(!c.ok&&c.fu){ask(box,c.fu.q,c.fu.c,1);}
+        fb.focus();
+      });
+      list.appendChild(bt);
     });
-    $("c41").appendChild(bt);
+    wrap.appendChild(list);wrap.appendChild(fb);box.appendChild(wrap);
+  }
+  document.querySelectorAll("[data-sc]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("[data-sc]").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      var d=SC[b.getAttribute("data-sc")],box=$("sc41");box.hidden=false;box.innerHTML="";
+      box.appendChild(el("p","lab",d.name.toUpperCase()));
+      d.intro.forEach(function(t,i){box.appendChild(el("p","say",(i===0?"“":"")+t+(i===d.intro.length-1?"”":"")));});
+      ask(box,d.q,d.c,0);box.focus();
+    });
   });
 
   // transcript
@@ -590,7 +599,7 @@ a.btn{text-decoration:none;display:inline-block}
   });
 
   flags();
-  $("restart").addEventListener("click",function(){done={};document.querySelectorAll(".ph").forEach(function(x){x.setAttribute("aria-pressed","false")});$("m41").hidden=true;$("fb41").hidden=true;lastChoice=null;$("log").hidden=true;$("retry").click();go(0);});
+  $("restart").addEventListener("click",function(){done={};document.querySelectorAll(".ph").forEach(function(x){x.setAttribute("aria-pressed","false")});$("sc41").hidden=true;document.querySelectorAll("[data-sc]").forEach(function(x){x.setAttribute("aria-pressed","false")});lastChoice=null;$("log").hidden=true;$("retry").click();go(0);});
 })();
 </script>
 </body>
