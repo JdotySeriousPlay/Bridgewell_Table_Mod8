@@ -255,13 +255,10 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s2" aria-labelledby="h1">
   <p class="eyebrow">STOP 2 OF 5 · ALH 4105 · SAME TEAM, NOW A FAMILY</p>
   <h2 id="h1">Same team, same risk, one patient</h2>
-  <p class="lede" style="font-size:1rem">ALH 4105 opens with Dr. Avery introducing the team and the Rivera-Washington family, the case students follow all term.</p>
+  <p class="lede" style="font-size:1rem">ALH 4105 opens with Dr. Avery introducing the same team and a new piece: the Rivera-Washington family, the case students follow all term.</p>
   <div class="vid">
-    <video id="introVid" controls preload="metadata" playsinline poster="intro-team-4105-poster.jpg" src="intro-team-4105.mp4" aria-label="Dr. Avery introduces the Bridgewell team and the Rivera-Washington family (ALH 4105). Captions are built into the video."></video>
-    <div class="row" style="margin-top:12px">
-      <button class="btn ghost" type="button" data-jump="58">▶ Meet the team (0:58)</button>
-      <button class="btn ghost" type="button" data-jump="124">▶ Meet the family (2:04)</button>
-    </div>
+    <video id="introVid" controls preload="metadata" playsinline poster="family-4105-poster.jpg" src="family-4105.mp4" aria-label="Dr. Avery introduces the Rivera-Washington family (ALH 4105, 30 seconds). Captions are built into the video."></video>
+    <p class="note41">30 seconds · Dr. Avery introduces the Rivera-Washington family</p>
   </div>
   <div class="m8">
     <img src="../assets/scenes/carmen.jpeg" alt="Carmen Rivera">
@@ -516,7 +513,6 @@ a.btn{text-decoration:none;display:inline-block}
   });
 
   // transcript
-  document.querySelectorAll("[data-jump]").forEach(function(b){b.addEventListener("click",function(){var v=$("introVid");v.currentTime=+b.getAttribute("data-jump");v.play().catch(function(){});});});
 
   // full screen
   var fs=$("fsBtn"), app=$("app");
