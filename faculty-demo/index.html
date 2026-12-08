@@ -150,6 +150,14 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .ph.cap{border-style:dashed}
 .lens ul{margin:6px 0 0;padding-left:20px;font-size:.92rem}
 .lens li{margin:4px 0}
+.howto{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:h}
+.howto li{background:var(--inset);border-radius:10px;padding:12px 14px;border-top:4px solid var(--accent-light);counter-increment:h}
+.howto li b{display:block;color:#fff}
+.howto li b::before{content:counter(h) " · ";color:var(--accent-light)}
+.howto li span{font-size:.82rem;color:var(--label)}
+.facbox{background:#fff;border:1px solid var(--panel-line);border-left:6px solid #e0b65a;border-radius:8px;padding:14px 18px;margin-top:16px}
+.facbox ul{margin:0;padding-left:20px;font-size:.88rem}
+.facbox li{margin:4px 0}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -164,6 +172,7 @@ a.btn{text-decoration:none;display:inline-block}
   .team,.seats{grid-template-columns:repeat(3,1fr)}
   .per,.loop,.phases{grid-template-columns:1fr}
   .phasebar{grid-template-columns:repeat(3,1fr)}
+  .howto{grid-template-columns:1fr}
   .steps li{font-size:.72rem;padding:4px 9px}
   header{padding:14px 18px}
   .screen{padding:28px 20px 32px}
@@ -299,13 +308,33 @@ a.btn{text-decoration:none;display:inline-block}
 <!-- STOP 3 -->
 <section class="screen" id="s4" aria-labelledby="h3">
   <p class="eyebrow">STOP 4 OF 5 · ALH 4105 · THE DECISION HUB</p>
-  <h2 id="h3">The Decision Hub: where the reasoning goes</h2>
-  <p class="lede" style="font-size:1rem">After the Table, students open the Bridgewell Decision Hub. It is a reasoning space, not a calculator: it never scores a choice. It isn’t linked to the simulation: students make the decision again in their own words, often for their own population, and back it with the evidence cards provided. This is the Module 8 entry, shortened.</p>
+  <h2 id="h3">The Decision Hub: one reasoning entry per module</h2>
+  <p class="lede" style="font-size:1rem">After the Table session, students open the Hub. It isn’t linked to the simulation and it never scores anything. Students make the module’s kind of decision themselves, show their reasoning, and back it with evidence.</p>
+  <ol class="howto" aria-label="How students use the Hub">
+    <li><b>Pick a case</b><span>A family member or their own population</span></li>
+    <li><b>Make choices</b><span>Through the module’s lens</span></li>
+    <li><b>Check</b><span>Flags and evidence cards</span></li>
+    <li><b>Decide</b><span>Decision, two prompts, currency check</span></li>
+    <li><b>Export</b><span>Attach the log to the module assignment</span></li>
+  </ol>
   <form class="hub" id="hubForm" novalidate>
     <h3>Module 8 · Fit: predisposing, enabling and reinforcing factors</h3>
     <p class="sub">Lens: PRECEDE-PROCEED (PER factors). Sort what shapes the behavior in your case into predisposing, enabling and reinforcing factors. Then decide where the biggest gap is and whether your intervention actually addresses it.</p>
-    <p class="hstep">1 · Set the scene</p>
-    <p class="note" style="margin:0 0 12px"><b>Case:</b> Carmen (Rivera-Washington family) · Older adult · Completing the DPP. Students can also choose their own population.</p>
+    <p class="hstep">1 · Pick a case</p>
+    <div class="cur" style="grid-template-columns:1.4fr 1fr">
+      <div><label class="blk" for="caseSel" style="margin-top:0">Who or what is this decision about?</label>
+        <select id="caseSel" style="width:100%">
+          <option>Carmen Rivera (Rivera-Washington family): prediabetes; meets criteria for DPP referral but has not engaged</option>
+          <option>DeShawn (Rivera-Washington family): undiagnosed cardiovascular risk</option>
+          <option>Imani (Rivera-Washington family): in her prenatal window</option>
+          <option>Marco (Rivera-Washington family): metabolic trajectory</option>
+          <option>Lucia (Rivera-Washington family): deferred self-care</option>
+          <option>My own population</option>
+        </select></div>
+      <div><label class="blk" for="stageSel" style="margin-top:0">Life stage</label>
+        <select id="stageSel" style="width:100%"><option>Prenatal</option><option>Infancy / childhood</option><option>Adolescence</option><option>Young adult</option><option>Adult</option><option selected>Older adult</option></select></div>
+    </div>
+    <p class="note" style="margin:6px 0 0">Students can choose <b>My own population</b>. That’s how the same reasoning carries into their portfolio.</p>
     <p class="hstep">2 · Make your choices</p>
     <div class="per">
       <fieldset><legend>Predisposing</legend>
@@ -345,8 +374,12 @@ a.btn{text-decoration:none;display:inline-block}
       <div class="ev"><b>Intention and follow-through can be far apart</b> <span class="tag">Foundational</span><br>In 27 studies of adherence to treatment in chronic illness, the theory explained 33% of the variance in intention but only 9% in adherence behavior.<br><i>Limits:</i> Effect sizes were small, especially for the intention–behavior link. Chronic-illness adherence only.<br><span class="src">Rich et al. (2015), Journal of Behavioral Medicine · source year 2015</span></div>
     </div>
     <p class="hstep">3 · Write your decision</p>
+    <label class="blk" for="dec" style="margin-top:0">Your decision (what you would do, in 2–3 sentences)</label>
+    <textarea id="dec">Add a brief motivational interviewing conversation at the point of referral, using Carmen’s own lab numbers to show her risk and that it can change. Pair it with a check-in call after her first session.</textarea>
     <label class="blk" for="why">Which factor group is the biggest gap for this person, and what in the case tells you that?</label>
     <textarea id="why">Predisposing. Carmen says “maybe there’s nothing I can do.” That is low perceived control, so access fixes won’t move her until the belief changes. Brief MI at referral, using her own numbers.</textarea>
+    <label class="blk" for="p2">Does your intervention address that gap, or does it address the group that is easiest to teach? Explain.</label>
+    <textarea id="p2">It addresses the gap. Handing her a brochure would teach, but her problem is belief and control, not knowledge. The check-in call adds a reinforcing piece so she doesn’t drop out.</textarea>
     <div class="cur">
       <div><label class="blk" for="cyear">Evidence year(s)</label><input id="cyear" value="2015, 2022"></div>
       <div><label class="blk" for="cfound">Currency check (required): did you look for newer evidence?</label><input id="cfound" value="Yes. Checked PubMed for newer DPP engagement studies; findings still consistent."></div>
@@ -366,6 +399,15 @@ a.btn{text-decoration:none;display:inline-block}
     <dl class="entry" id="entry"></dl>
     <p class="lab" style="font-size:.72rem;letter-spacing:.08em;font-weight:700;color:var(--ink-label);margin:16px 0 6px">EXPORT PREVIEW (WHAT STUDENTS ATTACH TO THE MODULE ASSIGNMENT)</p>
     <pre class="export" id="exportText"></pre>
+    <div class="facbox">
+      <p class="hstep" style="margin-top:0">What faculty do</p>
+      <ul>
+        <li>Each module assignment asks students to attach their exported log. Nothing new to set up.</li>
+        <li>Grade it with the Decision Hub row on that assignment’s rubric.</li>
+        <li>Look at the reasoning and the use of evidence, not whether the answer matches the simulation. Students may be working on their own population.</li>
+        <li>Check that the currency check is specific. It’s self-reported.</li>
+      </ul>
+    </div>
     <p class="note">Students export this log and attach it to the module assignment; a Decision Hub row on that assignment’s rubric grades it. After Module 12 the whole log goes into the Final Portfolio, so there’s no separate Hub assignment. Students also save a progress file, because the log lives only in their browser.</p>
   </div>
   <div class="row"><button class="btn" type="button" data-go="5" id="toEnd">See the portfolio →</button><button class="btn ghost" type="button" data-go="3">← Back</button></div>
@@ -539,7 +581,7 @@ a.btn{text-decoration:none;display:inline-block}
     if(why.length<10)miss.push("your reasoning"); if(!yr)miss.push("the evidence year"); if(found.length<10)miss.push("what you found in the currency check");
     if(miss.length){err.textContent="Still needed: "+miss.join(", ")+".";return;}
     err.textContent="";
-    var rows=[["Case","Carmen Rivera, 72 · target behavior: completes the DPP"],["Predisposing",vals("pred").join("; ")||"none selected"],["Enabling",vals("enab").join("; ")||"none selected"],["Reinforcing",vals("rein").join("; ")||"none selected"],["Biggest gap",gap],["Intervention mainly works by",$("intv").value],["Reasoning",why],["Currency check","Evidence year(s): "+yr+". "+found]];
+    var rows=[["Case",$("caseSel").value+" · "+$("stageSel").value],["Decision",$("dec").value.trim()],["Predisposing",vals("pred").join("; ")||"none selected"],["Enabling",vals("enab").join("; ")||"none selected"],["Reinforcing",vals("rein").join("; ")||"none selected"],["Biggest gap",gap],["Intervention mainly works by",$("intv").value],["Biggest gap: what tells you",why],["Does the intervention address it?",$("p2").value.trim()],["Currency check","Evidence year(s): "+yr+". "+found]];
     var dl=$("entry"); dl.innerHTML="";
     rows.forEach(function(r){var dt=document.createElement("dt");dt.textContent=r[0];var dd=document.createElement("dd");dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
     var L=["BRIDGEWELL DECISION LOG — ALH 4105","Name: [Student name]","Exported: "+new Date().toLocaleString(),"","MODULE 8 · Fit: predisposing, enabling and reinforcing factors"];
