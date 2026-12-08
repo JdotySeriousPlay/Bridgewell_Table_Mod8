@@ -309,18 +309,18 @@ a.btn{text-decoration:none;display:inline-block}
 <!-- STOP 3 -->
 <section class="screen" id="s4" aria-labelledby="h3">
   <p class="eyebrow">STOP 4 OF 5 · ALH 4105 · THE DECISION HUB</p>
-  <h2 id="h3">The Decision Hub: one reasoning entry per module</h2>
-  <p class="lede" style="font-size:1rem">After the Table session, students open the Hub. It isn’t linked to the simulation and it never scores anything. Students make the module’s kind of decision themselves, show their reasoning, and back it with evidence.</p>
+  <h2 id="h3">The Decision Hub: now it’s the student’s turn</h2>
+  <p class="lede" style="font-size:1rem">The simulation showed a decision, with feedback. The Hub is a short worksheet where students make that kind of decision themselves and back it with evidence. It never scores anything. This is the Module 8 version.</p>
   <ol class="howto" aria-label="How students use the Hub">
     <li><b>Pick a case</b><span>A family member or their own population</span></li>
-    <li><b>Make choices</b><span>Through the module’s lens</span></li>
-    <li><b>Check</b><span>Flags and evidence cards</span></li>
-    <li><b>Decide</b><span>Decision, two prompts, currency check</span></li>
+    <li><b>Answer</b><span>The module’s question</span></li>
+    <li><b>Check</b><span>A nudge and the evidence</span></li>
+    <li><b>Decide</b><span>Their decision and why</span></li>
     <li><b>Export</b><span>Attach the log to the module assignment</span></li>
   </ol>
   <form class="hub" id="hubForm" novalidate>
     <h3>Module 8 · Fit: predisposing, enabling and reinforcing factors</h3>
-    <p class="sub">Lens: PRECEDE-PROCEED (PER factors). Sort what shapes the behavior in your case into predisposing, enabling and reinforcing factors. Then decide where the biggest gap is and whether your intervention actually addresses it.</p>
+    <p class="sub">Module 8 asks: why isn’t this person acting? Do they not <b>want</b> to, can they not <b>do</b> it, or can they not <b>keep it up</b>?</p>
     <p class="hstep">1 · Pick a case</p>
     <div class="cur" style="grid-template-columns:1.4fr 1fr">
       <div><label class="blk" for="caseSel" style="margin-top:0">Who or what is this decision about?</label>
@@ -336,53 +336,29 @@ a.btn{text-decoration:none;display:inline-block}
         <select id="stageSel" style="width:100%"><option>Prenatal</option><option>Infancy / childhood</option><option>Adolescence</option><option>Young adult</option><option>Adult</option><option selected>Older adult</option></select></div>
     </div>
     <p class="note" style="margin:6px 0 0">Students can choose <b>My own population</b>. That’s how the same reasoning carries into their portfolio.</p>
-    <p class="hstep">2 · Make your choices</p>
-    <div class="per">
-      <fieldset><legend>Predisposing <span class="plain">Do they want to?</span></legend>
-        <label><input type="checkbox" name="pred" value="Knowledge about the condition">Knowledge about the condition</label>
-        <label><input type="checkbox" name="pred" value="Beliefs about risk or benefit" checked>Beliefs about risk or benefit</label>
-        <label><input type="checkbox" name="pred" value="Confidence (self-efficacy)" checked>Confidence (self-efficacy)</label>
-        <label><input type="checkbox" name="pred" value="Cultural or family values">Cultural or family values</label>
-        <label><input type="checkbox" name="pred" value="Past experiences with care">Past experiences with care</label>
-      </fieldset>
-      <fieldset><legend>Enabling <span class="plain">Can they?</span></legend>
-        <label><input type="checkbox" name="enab" value="Access to a program or clinic">Access to a program or clinic</label>
-        <label><input type="checkbox" name="enab" value="Cost or insurance coverage">Cost or insurance coverage</label>
-        <label><input type="checkbox" name="enab" value="Transportation">Transportation</label>
-        <label><input type="checkbox" name="enab" value="Time and schedule fit">Time and schedule fit</label>
-        <label><input type="checkbox" name="enab" value="Skills needed to do the behavior">Skills needed to do the behavior</label>
-      </fieldset>
-      <fieldset><legend>Reinforcing <span class="plain">Will they keep it up?</span></legend>
-        <label><input type="checkbox" name="rein" value="Support from family or friends">Support from family or friends</label>
-        <label><input type="checkbox" name="rein" value="Feedback from a clinician">Feedback from a clinician</label>
-        <label><input type="checkbox" name="rein" value="Peer or community support">Peer or community support</label>
-        <label><input type="checkbox" name="rein" value="Incentives or recognition">Incentives or recognition</label>
-        <label><input type="checkbox" name="rein" value="Ongoing reminders">Ongoing reminders</label>
-      </fieldset>
+    <p class="hstep">2 · Answer the module’s question</p>
+    <div class="gap" role="radiogroup" aria-label="Biggest gap"><span>What’s the biggest gap?</span>
+      <label><input type="radio" name="gap" value="Predisposing" checked>They don’t want to (predisposing)</label>
+      <label><input type="radio" name="gap" value="Enabling">They can’t (enabling)</label>
+      <label><input type="radio" name="gap" value="Reinforcing">They can’t keep it up (reinforcing)</label>
     </div>
-    <div class="gap" role="radiogroup" aria-label="Biggest gap"><span>Biggest gap:</span>
-      <label><input type="radio" name="gap" value="Predisposing" checked>Predisposing (want to)</label>
-      <label><input type="radio" name="gap" value="Enabling">Enabling (can)</label>
-      <label><input type="radio" name="gap" value="Reinforcing">Reinforcing (keep it up)</label>
-    </div>
-    <label class="blk" for="intv">Your intervention mainly works by</label>
-    <select id="intv"><option>Teaching or informing</option><option>Removing an access barrier</option><option>Adding support or feedback over time</option><option>A mix of these</option></select>
+    <label class="blk" for="intv">Your intervention mainly works by…</label>
+    <select id="intv"><option>Teaching or informing</option><option>Removing an access barrier</option><option>Adding support or feedback over time</option><option selected>A mix of these</option></select>
     <div class="consider" aria-live="polite">
-      <p class="hstep" style="margin-top:0">Things to consider <span style="font-weight:400;color:var(--ink-soft)">(the Hub checks the choices against each other)</span></p>
+      <p class="hstep" style="margin-top:0">The Hub’s nudge <span style="font-weight:400;color:var(--ink-soft)">(it checks the two answers against each other; try “They can’t” with “Teaching or informing”)</span></p>
       <div id="flags"></div>
-      <p class="hstep">Evidence cards</p>
+      <p class="hstep">Evidence card <span style="font-weight:400;color:var(--ink-soft)">(each module has two or three)</span></p>
       <div class="ev"><b>Planning with PRECEDE-PROCEED improved knowledge</b> <span class="tag">Intervention</span><br>The review covered 26 studies of programs planned with the PRECEDE-PROCEED model. In the 11 studies that could be pooled, programs using the model significantly improved knowledge.<br><i>Limits:</i> Knowledge was the only pooled outcome. The review does not show that the model changes behavior or health outcomes, and most programs were education-based.<br><span class="src">Kim et al. (2022), Systematic Reviews · source year 2022</span></div>
-      <div class="ev"><b>Intention and follow-through can be far apart</b> <span class="tag">Foundational</span><br>In 27 studies of adherence to treatment in chronic illness, the theory explained 33% of the variance in intention but only 9% in adherence behavior.<br><i>Limits:</i> Effect sizes were small, especially for the intention–behavior link. Chronic-illness adherence only.<br><span class="src">Rich et al. (2015), Journal of Behavioral Medicine · source year 2015</span></div>
+
     </div>
     <p class="hstep">3 · Write your decision</p>
     <label class="blk" for="dec" style="margin-top:0">Your decision (what you would do, in 2–3 sentences)</label>
     <textarea id="dec">Add a brief motivational interviewing conversation at the point of referral, using Carmen’s own lab numbers to show her risk and that it can change. Pair it with a check-in call after her first session.</textarea>
-    <label class="blk" for="why">Which factor group is the biggest gap for this person, and what in the case tells you that?</label>
-    <textarea id="why">Predisposing. Carmen says “maybe there’s nothing I can do.” That is low perceived control, so access fixes won’t move her until the belief changes. Brief MI at referral, using her own numbers.</textarea>
-    <label class="blk" for="p2">Does your intervention address that gap, or does it address the group that is easiest to teach? Explain.</label>
-    <textarea id="p2">It addresses the gap. Handing her a brochure would teach, but her problem is belief and control, not knowledge. The check-in call adds a reinforcing piece so she doesn’t drop out.</textarea>
+    <label class="blk" for="why">Why? What in the case tells you that?</label>
+    <textarea id="why">Carmen says “maybe there’s nothing I can do.” She doesn’t believe acting will help, so a closer clinic or a bus pass won’t move her until that belief changes.</textarea>
+
     <div class="cur">
-      <div><label class="blk" for="cyear">Evidence year(s)</label><input id="cyear" value="2015, 2022"></div>
+      <div><label class="blk" for="cyear">Evidence year(s)</label><input id="cyear" value="2022"></div>
       <div><label class="blk" for="cfound">Currency check (required): did you look for newer evidence?</label><input id="cfound" value="Yes. Checked PubMed for newer DPP engagement studies; findings still consistent."></div>
     </div>
     <p class="err" id="hubErr" role="alert"></p>
@@ -561,9 +537,7 @@ a.btn{text-decoration:none;display:inline-block}
     var pr=vals("pred"),en=vals("enab"),rn=vals("rein"),gEl=document.querySelector('input[name="gap"]:checked'),g=gEl?gEl.value:"",iv=$("intv").value,fl=[];
     if(g==="Enabling"&&iv==="Teaching or informing")fl.push("You named an enabling gap but your intervention mainly teaches. Teaching addresses predisposing factors. What changes access, cost or skills?");
     if(g==="Reinforcing"&&iv==="Teaching or informing")fl.push("You named a reinforcing gap but the intervention mainly teaches. What keeps the behavior going after the session ends?");
-    if(iv==="Teaching or informing")fl.push("The Kim review pooled only knowledge outcomes. Knowledge gains do not show that behavior changed (see also the Rich card).");
-    if(pr.length+en.length+rn.length===0)fl.push("You selected no factors. Which ones shape this behavior in the case?");
-    if(en.length>0&&g==="Predisposing")fl.push("You listed enabling barriers but named predisposing as the biggest gap. Explain why beliefs outweigh the access problems you listed.");
+    if(iv==="Teaching or informing")fl.push("The Kim review pooled only knowledge outcomes. Knowledge gains do not show that behavior changed.");
     var box=$("flags");box.innerHTML="";
     if(!fl.length){var ok=document.createElement("div");ok.className="okmsg";ok.textContent="No mismatches flagged. That does not mean the choices are right; check the evidence below.";box.appendChild(ok);}
     fl.forEach(function(t){var d=document.createElement("div");d.className="flag2";d.textContent=t;box.appendChild(d);});
@@ -596,11 +570,11 @@ a.btn{text-decoration:none;display:inline-block}
     e.preventDefault();
     var why=$("why").value.trim(), yr=$("cyear").value.trim(), found=$("cfound").value.trim(), err=$("hubErr");
     var gapEl=document.querySelector('input[name="gap"]:checked'), gap=gapEl?gapEl.value:"";
-    var miss=[]; if(!vals("pred").length&&!vals("enab").length&&!vals("rein").length)miss.push("at least one factor");
+    var miss=[]; 
     if(why.length<10)miss.push("your reasoning"); if(!yr)miss.push("the evidence year"); if(found.length<10)miss.push("what you found in the currency check");
     if(miss.length){err.textContent="Still needed: "+miss.join(", ")+".";return;}
     err.textContent="";
-    var rows=[["Case",$("caseSel").value+" · "+$("stageSel").value],["Decision",$("dec").value.trim()],["Predisposing",vals("pred").join("; ")||"none selected"],["Enabling",vals("enab").join("; ")||"none selected"],["Reinforcing",vals("rein").join("; ")||"none selected"],["Biggest gap",gap],["Intervention mainly works by",$("intv").value],["Biggest gap: what tells you",why],["Does the intervention address it?",$("p2").value.trim()],["Currency check","Evidence year(s): "+yr+". "+found]];
+    var rows=[["Case",$("caseSel").value+" · "+$("stageSel").value],["Decision",$("dec").value.trim()],["Biggest gap",gap],["Intervention mainly works by",$("intv").value],["Why",why],["Currency check","Evidence year(s): "+yr+". "+found]];
     var dl=$("entry"); dl.innerHTML="";
     rows.forEach(function(r){var dt=document.createElement("dt");dt.textContent=r[0];var dd=document.createElement("dd");dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
     var L=["BRIDGEWELL DECISION LOG — ALH 4105","Name: [Student name]","Exported: "+new Date().toLocaleString(),"","MODULE 8 · Fit: predisposing, enabling and reinforcing factors"];
