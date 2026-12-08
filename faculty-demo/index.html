@@ -172,6 +172,7 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .vid video{width:100%;max-height:540px;border-radius:10px;background:#000;display:block}
 .m8{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;background:var(--inset);border-radius:10px;padding:16px;margin-top:20px;border-left:6px solid var(--accent)}
 .m8 img{width:140px;height:140px;object-fit:cover;object-position:50% 22%;border-radius:8px}
+legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-soft);font-size:.8rem}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -337,21 +338,21 @@ a.btn{text-decoration:none;display:inline-block}
     <p class="note" style="margin:6px 0 0">Students can choose <b>My own population</b>. That’s how the same reasoning carries into their portfolio.</p>
     <p class="hstep">2 · Make your choices</p>
     <div class="per">
-      <fieldset><legend>Predisposing</legend>
+      <fieldset><legend>Predisposing <span class="plain">Do they want to?</span></legend>
         <label><input type="checkbox" name="pred" value="Knowledge about the condition">Knowledge about the condition</label>
         <label><input type="checkbox" name="pred" value="Beliefs about risk or benefit" checked>Beliefs about risk or benefit</label>
         <label><input type="checkbox" name="pred" value="Confidence (self-efficacy)" checked>Confidence (self-efficacy)</label>
         <label><input type="checkbox" name="pred" value="Cultural or family values">Cultural or family values</label>
         <label><input type="checkbox" name="pred" value="Past experiences with care">Past experiences with care</label>
       </fieldset>
-      <fieldset><legend>Enabling</legend>
+      <fieldset><legend>Enabling <span class="plain">Can they?</span></legend>
         <label><input type="checkbox" name="enab" value="Access to a program or clinic">Access to a program or clinic</label>
         <label><input type="checkbox" name="enab" value="Cost or insurance coverage">Cost or insurance coverage</label>
         <label><input type="checkbox" name="enab" value="Transportation">Transportation</label>
         <label><input type="checkbox" name="enab" value="Time and schedule fit">Time and schedule fit</label>
         <label><input type="checkbox" name="enab" value="Skills needed to do the behavior">Skills needed to do the behavior</label>
       </fieldset>
-      <fieldset><legend>Reinforcing</legend>
+      <fieldset><legend>Reinforcing <span class="plain">Will they keep it up?</span></legend>
         <label><input type="checkbox" name="rein" value="Support from family or friends">Support from family or friends</label>
         <label><input type="checkbox" name="rein" value="Feedback from a clinician">Feedback from a clinician</label>
         <label><input type="checkbox" name="rein" value="Peer or community support">Peer or community support</label>
@@ -360,9 +361,9 @@ a.btn{text-decoration:none;display:inline-block}
       </fieldset>
     </div>
     <div class="gap" role="radiogroup" aria-label="Biggest gap"><span>Biggest gap:</span>
-      <label><input type="radio" name="gap" value="Predisposing" checked>Predisposing</label>
-      <label><input type="radio" name="gap" value="Enabling">Enabling</label>
-      <label><input type="radio" name="gap" value="Reinforcing">Reinforcing</label>
+      <label><input type="radio" name="gap" value="Predisposing" checked>Predisposing (want to)</label>
+      <label><input type="radio" name="gap" value="Enabling">Enabling (can)</label>
+      <label><input type="radio" name="gap" value="Reinforcing">Reinforcing (keep it up)</label>
     </div>
     <label class="blk" for="intv">Your intervention mainly works by</label>
     <select id="intv"><option>Teaching or informing</option><option>Removing an access barrier</option><option>Adding support or feedback over time</option><option>A mix of these</option></select>
