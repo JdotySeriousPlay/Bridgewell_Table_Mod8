@@ -258,7 +258,10 @@ a.btn{text-decoration:none;display:inline-block}
   <p class="lede" style="font-size:1rem">ALH 4105 opens with Dr. Avery introducing the same team and a new piece: the Rivera-Washington family, the case students follow all term.</p>
   <div class="vid">
     <video id="introVid" controls preload="metadata" playsinline poster="family-4105-poster.jpg" src="family-4105.mp4" aria-label="Dr. Avery introduces the Rivera-Washington family (ALH 4105, 30 seconds). Captions are built into the video."></video>
-    <p class="note41">30 seconds · Dr. Avery introduces the Rivera-Washington family</p>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <p class="note41" id="vidNote" style="margin:0">30 seconds · Dr. Avery introduces the Rivera-Washington family</p>
+      <button class="btn ghost" type="button" id="vidSwap" aria-controls="introVid">▶ Watch the full introduction (3:20)</button>
+    </div>
   </div>
   <div class="m8">
     <img src="../assets/scenes/carmen.jpeg" alt="Carmen Rivera">
@@ -477,6 +480,17 @@ a.btn{text-decoration:none;display:inline-block}
     window.scrollTo(0,0);
   }
   document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(+b.getAttribute("data-go"));});
+
+  // stop 2: switch between the 30-second clip and the full intro video
+  (function(){
+    var full=false,v=$("introVid"),b=$("vidSwap"),n=$("vidNote");
+    var CLIP=["family-4105.mp4","family-4105-poster.jpg","30 seconds · Dr. Avery introduces the Rivera-Washington family","▶ Watch the full introduction (3:20)","Dr. Avery introduces the Rivera-Washington family (ALH 4105, 30 seconds). Captions are built into the video."];
+    var FULL=["intro-full-4105.mp4","intro-full-4105-poster.jpg","Full introduction, 3:20 · the team, then the family","◀ Back to the 30-second clip","Dr. Avery introduces the Bridgewell team and the Rivera-Washington family (ALH 4105, full video, 3 minutes 20 seconds). Captions are built into the video."];
+    b.addEventListener("click",function(){
+      full=!full;var d=full?FULL:CLIP;v.pause();v.setAttribute("poster",d[1]);v.src=d[0];v.setAttribute("aria-label",d[4]);
+      n.textContent=d[2];b.textContent=d[3];if(full)v.play().catch(function(){});live.textContent=d[2];
+    });
+  })();
 
   // 4101: Lifestyle and Chronic Disease simulation (text from the Storyline file)
   if(LENS_URL){var ll=$("lensLink");ll.href=LENS_URL;ll.hidden=false;}
