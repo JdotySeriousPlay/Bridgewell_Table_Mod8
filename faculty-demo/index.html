@@ -300,7 +300,7 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s4" aria-labelledby="h3">
   <p class="eyebrow">STOP 4 OF 5 · ALH 4105 · THE DECISION HUB</p>
   <h2 id="h3">The Decision Hub: where the reasoning goes</h2>
-  <p class="lede" style="font-size:1rem">After the Table, students open the Bridgewell Decision Hub. It is a reasoning space, not a calculator: it never scores a choice. Students set the scene, make choices, see what doesn’t line up, read the evidence, and write down their decision and why. This is the Module 8 entry, shortened.</p>
+  <p class="lede" style="font-size:1rem">After the Table, students open the Bridgewell Decision Hub. It is a reasoning space, not a calculator: it never scores a choice. It isn’t linked to the simulation: students make the decision again in their own words, often for their own population, and back it with the evidence cards provided. This is the Module 8 entry, shortened.</p>
   <form class="hub" id="hubForm" novalidate>
     <h3>Module 8 · Fit: predisposing, enabling and reinforcing factors</h3>
     <p class="sub">Lens: PRECEDE-PROCEED (PER factors). Sort what shapes the behavior in your case into predisposing, enabling and reinforcing factors. Then decide where the biggest gap is and whether your intervention actually addresses it.</p>
@@ -540,7 +540,6 @@ a.btn{text-decoration:none;display:inline-block}
     if(miss.length){err.textContent="Still needed: "+miss.join(", ")+".";return;}
     err.textContent="";
     var rows=[["Case","Carmen Rivera, 72 · target behavior: completes the DPP"],["Predisposing",vals("pred").join("; ")||"none selected"],["Enabling",vals("enab").join("; ")||"none selected"],["Reinforcing",vals("rein").join("; ")||"none selected"],["Biggest gap",gap],["Intervention mainly works by",$("intv").value],["Reasoning",why],["Currency check","Evidence year(s): "+yr+". "+found]];
-    if(lastChoice!==null)rows.splice(1,0,["Table decision","Option "+"ABC"[lastChoice]+(CHOICES[lastChoice].ok?" (matched the team’s call)":" (revised after feedback)")]);
     var dl=$("entry"); dl.innerHTML="";
     rows.forEach(function(r){var dt=document.createElement("dt");dt.textContent=r[0];var dd=document.createElement("dd");dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
     var L=["BRIDGEWELL DECISION LOG — ALH 4105","Name: [Student name]","Exported: "+new Date().toLocaleString(),"","MODULE 8 · Fit: predisposing, enabling and reinforcing factors"];
