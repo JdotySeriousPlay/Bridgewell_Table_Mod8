@@ -165,6 +165,10 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .note41{font-size:.85rem;color:var(--label);margin:8px 0 0}
 .q41{font-weight:700;color:var(--ink-h);margin:14px 0 10px}
 #m41 .choices{margin-bottom:12px}
+.vid{margin-top:18px}
+.vid video{width:100%;max-height:540px;border-radius:10px;background:#000;display:block}
+.m8{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;background:var(--inset);border-radius:10px;padding:16px;margin-top:20px;border-left:6px solid var(--accent)}
+.m8 img{width:140px;height:140px;object-fit:cover;object-position:50% 22%;border-radius:8px}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -179,9 +183,14 @@ a.btn{text-decoration:none;display:inline-block}
   .team,.seats{grid-template-columns:repeat(3,1fr)}
   .per,.loop,.phases{grid-template-columns:1fr}
   .phasebar{grid-template-columns:repeat(3,1fr)}
+  .m8{grid-template-columns:1fr}
   .howto{grid-template-columns:1fr}
   .steps li{font-size:.72rem;padding:4px 9px}
-  header{padding:14px 18px}
+  header{padding:12px 16px;gap:10px}
+  header .brand{font-size:.68rem;min-width:0}
+  header .brand b{font-size:.9rem}
+  #fsBtn{padding:8px 14px;font-size:.85rem}
+  h1{font-size:1.7rem} h2{font-size:1.35rem}
   .screen{padding:28px 20px 32px}
   .split{margin:-28px -20px -32px}
 }
@@ -204,12 +213,13 @@ a.btn{text-decoration:none;display:inline-block}
     <div>
       <p class="eyebrow">FIVE-MINUTE TOUR</p>
       <h1 id="h0">Same team, two courses</h1>
-      <p class="lede">In ALH 4101, students meet the Bridgewell team and learn how each profession sees a community problem. In ALH 4105, they sit with that same team and make the calls. Four stops, about five minutes.</p>
+      <p class="lede">Both courses use the same Bridgewell team and the MAP-IT framework. ALH 4101 spots chronic-disease risk across a community. ALH 4105 takes that risk to one patient and into each student’s own plan. Five stops, about five minutes.</p>
       <ul class="map">
-        <li><b>1 · ALH 4101</b> Who sits at the table, and what each lens adds.</li>
-        <li><b>2 · ALH 4105</b> Dr. Avery opens a real module problem.</li>
+        <li><b>1 · ALH 4101</b> Spot the risk in a community with Marcus.</li>
+        <li><b>2 · ALH 4105</b> Same team, now a family. Carmen hasn’t enrolled.</li>
         <li><b>3 · Decide</b> One real question from Module 8. You vote.</li>
-        <li><b>4 · Log</b> The reasoning goes into the Decision Hub, then the Final Portfolio.</li>
+        <li><b>4 · Hub</b> The student makes the decision their own, with evidence.</li>
+        <li><b>5 · Portfolio</b> How twelve modules become one plan.</li>
       </ul>
       <div class="row"><button class="btn" type="button" data-go="1">Take your seat →</button></div>
     </div>
@@ -247,26 +257,23 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 2: ALH 4105 -->
 <section class="screen" id="s2" aria-labelledby="h1">
-  <p class="eyebrow">STOP 2 OF 5 · ALH 4105 · THE SAME TEAM, A REAL PROBLEM</p>
-  <div class="narr">
-    <img src="../assets/avery.png" alt="Dr. Patricia Avery">
-    <div>
-      <h2 id="h1">Same team, same risk, one patient</h2>
-      <p style="color:var(--quote);margin:0 0 6px">ALH 4105 adds the Rivera-Washington family. Carmen has prediabetes, the kind of risk Marcus was spotting, and she was referred to the Diabetes Prevention Program. In Module 8, Dr. Avery opens the meeting:</p>
-      <p class="quote">“A plan names what a program will do. It does not explain why anyone will show up. Six weeks ago we built a strategy we were proud of. Today, four of twenty-three referred patients are enrolled — and the woman whose case started all of this still hasn’t gone.”</p>
-      <div class="audio">
-        <audio id="avAudio" controls preload="none" src="../assets/audio/avery_intro_m8.mp3" aria-label="Dr. Avery’s Module 8 introduction"></audio>
-        <button class="btn ghost" type="button" id="trBtn" aria-expanded="false" aria-controls="tr">Show transcript</button>
-      </div>
-      <p id="tr" hidden style="font-size:.9rem;background:var(--inset);padding:12px 14px;border-radius:8px;margin-top:12px">Last module you built the prevention strategy: a mission, goals, SMART objectives, PEARL-tested strategies, and a logic model. On paper it was complete. Then we sent it into the world, and the world had conditions we never mapped. Here is the uncomfortable number: four of twenty-three referred patients enrolled. Carmen Rivera, who met every criterion, who had a navigator and a warm handoff and a confirmed risk, is not one of them. Nothing about the strategy failed. Something about behavior did, and we didn’t account for it.</p>
+  <p class="eyebrow">STOP 2 OF 5 · ALH 4105 · SAME TEAM, NOW A FAMILY</p>
+  <h2 id="h1">Same team, same risk, one patient</h2>
+  <p class="lede" style="font-size:1rem">ALH 4105 opens with Dr. Avery introducing the team and the Rivera-Washington family, the case students follow all term.</p>
+  <div class="vid">
+    <video id="introVid" controls preload="metadata" playsinline poster="intro-team-4105-poster.jpg" src="intro-team-4105.mp4" aria-label="Dr. Avery introduces the Bridgewell team and the Rivera-Washington family (ALH 4105). Captions are built into the video."></video>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" type="button" data-jump="58">▶ Meet the team (0:58)</button>
+      <button class="btn ghost" type="button" data-jump="124">▶ Meet the family (2:04)</button>
     </div>
   </div>
-  <div class="team" role="list" aria-label="The Bridgewell team">
-    <div class="seat" role="listitem" style="--c:var(--alicia)"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA · sits with Carmen</span></div>
-    <div class="seat" role="listitem" style="--c:var(--marcus)"><img src="../assets/marcus.png" alt=""><b>Marcus</b><span>CMA · sits with Lucia</span></div>
-    <div class="seat" role="listitem" style="--c:var(--jordan)"><img src="../assets/jordan.png" alt=""><b>Jordan</b><span>Nutritionist</span></div>
-    <div class="seat" role="listitem" style="--c:var(--nova)"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></div>
-    <div class="seat" role="listitem" style="--c:var(--elena)"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></div>
+  <div class="m8">
+    <img src="../assets/scenes/carmen.jpeg" alt="Carmen Rivera">
+    <div>
+      <p class="lab" style="color:var(--accent-light);font-size:.75rem;letter-spacing:.1em;font-weight:700;margin:0 0 4px">MODULE 8 · WHY CARMEN HASN’T GONE</p>
+      <p style="color:var(--quote);margin:0 0 8px">Carmen has prediabetes, the kind of risk Marcus was spotting, and she was referred to the Diabetes Prevention Program. Dr. Avery opens Module 8:</p>
+      <p class="quote" style="margin:0">“Today, four of twenty-three referred patients are enrolled — and the woman whose case started all of this still hasn’t gone.”</p>
+    </div>
   </div>
   <div class="row"><button class="btn" type="button" data-go="3">Sit with Alicia →</button><button class="btn ghost" type="button" data-go="1">← Back</button></div>
 </section>
@@ -471,7 +478,7 @@ a.btn{text-decoration:none;display:inline-block}
     if(current>=1&&current<=5&&n>current)done[current]=true;
     current=n;
     for(var i=1;i<=5;i++){var li=$("st"+i);li.className=(i===n?"on":(done[i]?"done":""));if(i===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");}
-    var a=$("avAudio"); if(n!==2&&a&&!a.paused)a.pause();
+    var a=$("introVid"); if(n!==2&&a&&!a.paused)a.pause();
     live.textContent=NAMES[n];
     var h=$("s"+n).querySelector("h1,h2"); if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
     window.scrollTo(0,0);
@@ -492,7 +499,7 @@ a.btn{text-decoration:none;display:inline-block}
     bt.addEventListener("click",function(){
       var f=$("fb41");f.hidden=false;f.className="chosen "+(c.ok?"ok":"no");f.innerHTML="";
       var v=document.createElement("span");v.className="verdict";v.textContent=c.ok?"✓ CORRECT":"✗ NOT QUITE";
-      var t=document.createElement("span");t.textContent=c.fb;f.appendChild(v);f.appendChild(t);
+      var t=document.createElement("span");t.textContent=c.fb.replace(/^Not quite\.\s*/,"");f.appendChild(v);f.appendChild(t);
       if(c.ok){var k=document.createElement("p");k.className="take";k.style.marginBottom="0";k.textContent="You selected the key early warning sign affecting long-term health risk.";f.appendChild(k);}
       live.textContent=(c.ok?"Correct. ":"Not quite. ")+c.fb;f.focus();
     });
@@ -500,7 +507,7 @@ a.btn{text-decoration:none;display:inline-block}
   });
 
   // transcript
-  $("trBtn").addEventListener("click",function(){var t=$("tr"),open=t.hidden;t.hidden=!open;this.setAttribute("aria-expanded",open);this.textContent=open?"Hide transcript":"Show transcript";});
+  document.querySelectorAll("[data-jump]").forEach(function(b){b.addEventListener("click",function(){var v=$("introVid");v.currentTime=+b.getAttribute("data-jump");v.play().catch(function(){});});});
 
   // full screen
   var fs=$("fsBtn"), app=$("app");
