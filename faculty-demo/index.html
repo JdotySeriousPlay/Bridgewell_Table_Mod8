@@ -118,7 +118,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .entry dd{margin:2px 0 0;font-size:.88rem}
 pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:12px;font-size:.78rem;white-space:pre-wrap;color:#222;max-height:220px;overflow:auto}
 /* 4101 seats */
-.seats{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:22px}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
 .seatbtn{font:inherit;background:var(--inset);border:2px solid transparent;border-top:4px solid var(--c);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--body)}
 .seatbtn img,.seatbtn i{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--c);display:block;margin:0 auto}
 .seatbtn i{display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--raised)}
@@ -131,6 +131,25 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .lens h3{margin:0 0 6px;color:var(--ink-h);font-size:1.1rem}
 .lens p{margin:4px 0;font-size:.95rem}
 .lens b{color:var(--ink-h)}
+.lens .say{font-style:italic;font-size:1.05rem;color:var(--ink-h)}
+.lens.close{border-left:6px solid #e0b65a}
+/* hub + portfolio */
+.hstep{font-weight:800;color:var(--ink-h);font-size:.92rem;margin:18px 0 8px;letter-spacing:.02em}
+.hub select{font:inherit;font-size:.88rem;border:1px solid #9aa3b2;border-radius:6px;padding:8px;margin-top:6px;background:#fff;max-width:100%}
+.consider{background:#fff;border:1px solid var(--panel-line);border-radius:8px;padding:14px 16px;margin-top:16px}
+.flag2{background:#fbf3e4;border-left:4px solid #b06d12;border-radius:0 6px 6px 0;padding:8px 12px;font-size:.86rem;margin:6px 0;color:#4a3d24}
+.okmsg{background:var(--correct-bg);border-left:4px solid var(--correct-mark);border-radius:0 6px 6px 0;padding:8px 12px;font-size:.86rem;color:var(--correct-ink)}
+.ev{border:1px solid var(--panel-line);border-radius:8px;padding:10px 12px;font-size:.84rem;margin:8px 0;line-height:1.5}
+.ev .tag{font-size:.7rem;font-weight:700;background:#dde2eb;color:var(--ink-h);border-radius:4px;padding:1px 6px}
+.ev .src{color:var(--ink-label);font-size:.78rem}
+.phasebar{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
+.ph{font:inherit;cursor:pointer;background:var(--inset);border:2px solid var(--line);border-radius:10px;padding:14px 8px;color:var(--label);text-align:center}
+.ph b{display:block;color:#fff;font-size:1rem}
+.ph span{font-size:.78rem}
+.ph:hover,.ph[aria-pressed="true"]{border-color:var(--accent-light);background:var(--raised)}
+.ph.cap{border-style:dashed}
+.lens ul{margin:6px 0 0;padding-left:20px;font-size:.92rem}
+.lens li{margin:4px 0}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -144,6 +163,7 @@ a.btn{text-decoration:none;display:inline-block}
   .scene{min-height:360px}
   .team,.seats{grid-template-columns:repeat(3,1fr)}
   .per,.loop,.phases{grid-template-columns:1fr}
+  .phasebar{grid-template-columns:repeat(3,1fr)}
   .steps li{font-size:.72rem;padding:4px 9px}
   header{padding:14px 18px}
   .screen{padding:28px 20px 32px}
@@ -156,7 +176,7 @@ a.btn{text-decoration:none;display:inline-block}
 <header>
   <div class="brand">BRIDGEWELL COMMUNITY HEALTH · FACULTY TOUR<b>ALH 4101 → ALH 4105: from perspectives to practice</b></div>
   <ol class="steps" aria-label="Tour progress">
-    <li id="st1">1 · ALH 4101 team</li><li id="st2">2 · ALH 4105 table</li><li id="st3">3 · The decision</li><li id="st4">4 · The log</li>
+    <li id="st1">1 · ALH 4101 team</li><li id="st2">2 · ALH 4105 table</li><li id="st3">3 · The decision</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
   </ol>
   <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Full screen</button>
 </header>
@@ -183,9 +203,9 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 1: ALH 4101 -->
 <section class="screen" id="s1" aria-labelledby="h41">
-  <p class="eyebrow">STOP 1 OF 4 · ALH 4101 COMMUNITY HEALTH PERSPECTIVES</p>
+  <p class="eyebrow">STOP 1 OF 5 · ALH 4101 COMMUNITY HEALTH PERSPECTIVES</p>
   <h2 id="h41">Meet the team before you work with them</h2>
-  <p class="lede" style="font-size:1rem">ALH 4101 introduces Bridgewell Community Health. Every topic has a <b style="color:#fff">Community Lens</b>: the team talks one community problem through, each from their own profession. Select a seat to see what that lens adds.</p>
+  <p class="lede" style="font-size:1rem">ALH 4101 introduces Bridgewell Community Health. In every topic, a <b style="color:#fff">Community Lens</b> shows the team reacting to one health issue from their own professions. Students don’t role-play the jobs. They observe how the same problem looks from each chair.</p>
   <div class="seats" role="group" aria-label="Seats at the Bridgewell table">
     <button type="button" class="seatbtn" data-p="avery" style="--c:#e0b65a" aria-pressed="false"><img src="../assets/avery.png" alt=""><b>Dr. Avery</b><span>Physician</span></button>
     <button type="button" class="seatbtn" data-p="marcus" style="--c:var(--marcus)" aria-pressed="false"><img src="../assets/marcus.png" alt=""><b>Marcus</b><span>CMA</span></button>
@@ -193,13 +213,18 @@ a.btn{text-decoration:none;display:inline-block}
     <button type="button" class="seatbtn" data-p="nova" style="--c:var(--nova)" aria-pressed="false"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></button>
     <button type="button" class="seatbtn" data-p="elena" style="--c:var(--elena)" aria-pressed="false"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></button>
     <button type="button" class="seatbtn" data-p="alicia" style="--c:var(--alicia)" aria-pressed="false"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></button>
-    <button type="button" class="seatbtn guest" data-p="rosa" style="--c:#a0b4cc" aria-pressed="false"><i aria-hidden="true">RM</i><b>Rosa</b><span>Invited partner</span></button>
   </div>
   <div class="lens" id="lens" aria-live="polite">
-    <p class="lab">SELECT A SEAT</p>
-    <p>Each seat is a different way of seeing the same family. The course builds the habit of asking, “Who isn’t at this table yet?”</p>
+    <p class="lab">DR. AVERY ASKS THE TEAM</p>
+    <p class="say">“What is health? Not the textbook definition. Your professional definition.”</p>
+    <p style="font-size:.85rem;color:var(--ink-soft)">Select a seat to hear each answer.</p>
   </div>
-  <p class="tip"><b>Presenter:</b> click two or three seats. Point out that Nova stays at the table every module even when she doesn’t speak, and that Rosa has to be invited in: partnership is a decision, not a default.</p>
+  <div class="lens close" id="averyClose" hidden>
+    <p class="lab">DR. AVERY</p>
+    <p class="say">“None of you are wrong. But each of you sees health through a different lens.”</p>
+    <p style="font-size:.9rem">In ALH 4101 the student’s job is to <b>observe</b>: what is each person prioritizing, and what might be missing? In ALH 4105, the student takes a seat and <b>decides</b>.</p>
+  </div>
+  <p class="tip"><b>Presenter:</b> click Marcus, Elena and Alicia; same question, three different answers. Dr. Avery’s wrap-up appears after the third seat. The same six people carry into ALH 4105.</p>
   <div class="row">
     <a class="btn ghost" id="lensLink" hidden target="_blank" rel="noopener">▶ Open the Module 1 Community Lens</a>
     <button class="btn" type="button" data-go="2">Now put them to work in ALH 4105 →</button>
@@ -209,11 +234,12 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 2: ALH 4105 -->
 <section class="screen" id="s2" aria-labelledby="h1">
-  <p class="eyebrow">STOP 2 OF 4 · ALH 4105 · THE SAME TEAM, A REAL PROBLEM</p>
+  <p class="eyebrow">STOP 2 OF 5 · ALH 4105 · THE SAME TEAM, A REAL PROBLEM</p>
   <div class="narr">
     <img src="../assets/avery.png" alt="Dr. Patricia Avery">
     <div>
-      <h2 id="h1">Dr. Avery opens the meeting</h2>
+      <h2 id="h1">Same team, and now a family</h2>
+      <p style="color:var(--quote);margin:0 0 6px">New in ALH 4105: the Rivera-Washington family. Each team member carries one family member through the course. In Module 8, Dr. Avery opens the meeting:</p>
       <p class="quote">“A plan names what a program will do. It does not explain why anyone will show up. Six weeks ago we built a strategy we were proud of. Today, four of twenty-three referred patients are enrolled — and the woman whose case started all of this still hasn’t gone.”</p>
       <div class="audio">
         <audio id="avAudio" controls preload="none" src="../assets/audio/avery_intro_m8.mp3" aria-label="Dr. Avery’s Module 8 introduction"></audio>
@@ -244,7 +270,7 @@ a.btn{text-decoration:none;display:inline-block}
     </div>
     <div class="pane">
       <div id="ask">
-        <p class="lab">STOP 3 OF 4 · ALH 4105 · PREDISPOSING FACTORS</p>
+        <p class="lab">STOP 3 OF 5 · ALH 4105 · PREDISPOSING FACTORS</p>
         <p class="ctx">The intrapersonal influences (knowledge, beliefs, perceived susceptibility, self-efficacy, cultural frameworks) that shape whether a person is motivated to act, before any external condition applies.</p>
         <p class="lab">QUESTION</p>
         <h2 class="q" id="h2q">Carmen’s words: “I figured I’d get it too; maybe there’s nothing I can do.” Which factor is this, and why does it matter?</h2>
@@ -267,12 +293,15 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 3 -->
 <section class="screen" id="s4" aria-labelledby="h3">
-  <p class="eyebrow">STOP 4 OF 4 · ALH 4105 · THE DECISION HUB</p>
-  <h2 id="h3">The reasoning becomes evidence</h2>
-  <p class="lede" style="font-size:1rem">In the course, students open the Bridgewell Decision Hub after every module. The Hub doesn’t score anything: students make choices, check the evidence, and write down why. Below is the Module 8 entry, shortened for the demo.</p>
+  <p class="eyebrow">STOP 4 OF 5 · ALH 4105 · THE DECISION HUB</p>
+  <h2 id="h3">The Decision Hub: where the reasoning goes</h2>
+  <p class="lede" style="font-size:1rem">After the Table, students open the Bridgewell Decision Hub. It is a reasoning space, not a calculator: it never scores a choice. Students set the scene, make choices, see what doesn’t line up, read the evidence, and write down their decision and why. This is the Module 8 entry, shortened.</p>
   <form class="hub" id="hubForm" novalidate>
     <h3>Module 8 · Fit: predisposing, enabling and reinforcing factors</h3>
-    <p class="sub">Lens: PRECEDE-PROCEED (PER factors). Sort what shapes the behavior in your case, then decide where the biggest gap is.</p>
+    <p class="sub">Lens: PRECEDE-PROCEED (PER factors). Sort what shapes the behavior in your case into predisposing, enabling and reinforcing factors. Then decide where the biggest gap is and whether your intervention actually addresses it.</p>
+    <p class="hstep">1 · Set the scene</p>
+    <p class="note" style="margin:0 0 12px"><b>Case:</b> Carmen (Rivera-Washington family) · Older adult · Completing the DPP. Students can also choose their own population.</p>
+    <p class="hstep">2 · Make your choices</p>
     <div class="per">
       <fieldset><legend>Predisposing</legend>
         <label><input type="checkbox" name="pred" value="Knowledge about the condition">Knowledge about the condition</label>
@@ -301,10 +330,20 @@ a.btn{text-decoration:none;display:inline-block}
       <label><input type="radio" name="gap" value="Enabling">Enabling</label>
       <label><input type="radio" name="gap" value="Reinforcing">Reinforcing</label>
     </div>
+    <label class="blk" for="intv">Your intervention mainly works by</label>
+    <select id="intv"><option>Teaching or informing</option><option>Removing an access barrier</option><option>Adding support or feedback over time</option><option>A mix of these</option></select>
+    <div class="consider" aria-live="polite">
+      <p class="hstep" style="margin-top:0">Things to consider <span style="font-weight:400;color:var(--ink-soft)">(the Hub checks the choices against each other)</span></p>
+      <div id="flags"></div>
+      <p class="hstep">Evidence cards</p>
+      <div class="ev"><b>Planning with PRECEDE-PROCEED improved knowledge</b> <span class="tag">Intervention</span><br>The review covered 26 studies of programs planned with the PRECEDE-PROCEED model. In the 11 studies that could be pooled, programs using the model significantly improved knowledge.<br><i>Limits:</i> Knowledge was the only pooled outcome. The review does not show that the model changes behavior or health outcomes, and most programs were education-based.<br><span class="src">Kim et al. (2022), Systematic Reviews · source year 2022</span></div>
+      <div class="ev"><b>Intention and follow-through can be far apart</b> <span class="tag">Foundational</span><br>In 27 studies of adherence to treatment in chronic illness, the theory explained 33% of the variance in intention but only 9% in adherence behavior.<br><i>Limits:</i> Effect sizes were small, especially for the intention–behavior link. Chronic-illness adherence only.<br><span class="src">Rich et al. (2015), Journal of Behavioral Medicine · source year 2015</span></div>
+    </div>
+    <p class="hstep">3 · Write your decision</p>
     <label class="blk" for="why">Which factor group is the biggest gap for this person, and what in the case tells you that?</label>
     <textarea id="why">Predisposing. Carmen says “maybe there’s nothing I can do.” That is low perceived control, so access fixes won’t move her until the belief changes. Brief MI at referral, using her own numbers.</textarea>
     <div class="cur">
-      <div><label class="blk" for="cyear">Evidence year</label><input id="cyear" value="2022"></div>
+      <div><label class="blk" for="cyear">Evidence year(s)</label><input id="cyear" value="2015, 2022"></div>
       <div><label class="blk" for="cfound">Currency check (required): did you look for newer evidence?</label><input id="cfound" value="Yes. Checked PubMed for newer DPP engagement studies; findings still consistent."></div>
     </div>
     <p class="err" id="hubErr" role="alert"></p>
@@ -322,13 +361,31 @@ a.btn{text-decoration:none;display:inline-block}
     <dl class="entry" id="entry"></dl>
     <p class="lab" style="font-size:.72rem;letter-spacing:.08em;font-weight:700;color:var(--ink-label);margin:16px 0 6px">EXPORT PREVIEW (WHAT STUDENTS ATTACH TO THE MODULE ASSIGNMENT)</p>
     <pre class="export" id="exportText"></pre>
-    <p class="note">Graded through the Decision Hub row on each module’s rubric. The full log goes in the Final Portfolio, so there’s no separate Hub assignment.</p>
+    <p class="note">Students export this log and attach it to the module assignment; a Decision Hub row on that assignment’s rubric grades it. After Module 12 the whole log goes into the Final Portfolio, so there’s no separate Hub assignment. Students also save a progress file, because the log lives only in their browser.</p>
   </div>
-  <div class="row"><button class="btn" type="button" data-go="5" id="toEnd">Wrap up →</button><button class="btn ghost" type="button" data-go="3">← Back</button></div>
+  <div class="row"><button class="btn" type="button" data-go="5" id="toEnd">See the portfolio →</button><button class="btn ghost" type="button" data-go="3">← Back</button></div>
+</section>
+
+<!-- STOP 5: PORTFOLIO -->
+<section class="screen" id="s5" aria-labelledby="h5">
+  <p class="eyebrow">STOP 5 OF 5 · HOW IT COMES TOGETHER</p>
+  <h2 id="h5">Twelve modules build one portfolio</h2>
+  <p class="lede" style="font-size:1rem">Each Bridgewell Table session rehearses a concept with the Rivera-Washington family. Students then apply the same move to <b style="color:#fff">their own chosen population</b> in that module’s portfolio deliverable. Select a phase.</p>
+  <div class="phasebar" role="group" aria-label="MAP-IT phases">
+    <button type="button" class="ph" data-ph="0" aria-pressed="false"><b>Mobilize</b><span>Modules 1–2</span></button>
+    <button type="button" class="ph" data-ph="1" aria-pressed="false"><b>Assess</b><span>Modules 3–6</span></button>
+    <button type="button" class="ph" data-ph="2" aria-pressed="false"><b>Plan</b><span>Modules 7–10</span></button>
+    <button type="button" class="ph" data-ph="3" aria-pressed="false"><b>Implement</b><span>Module 11</span></button>
+    <button type="button" class="ph" data-ph="4" aria-pressed="false"><b>Track</b><span>Module 12</span></button>
+    <button type="button" class="ph cap" data-ph="5" aria-pressed="false"><b>Capstone</b><span>Weeks 13–15</span></button>
+  </div>
+  <div class="lens" id="phDetail" aria-live="polite"><p class="lab">THE PORTFOLIO</p><h3>Hybrid Lifespan Health Assessment &amp; Promotion Plan</h3><p>Seven sections, built a piece at a time across the term, plus the Decision Log as evidence of how the student reasoned.</p></div>
+  <p class="tip"><b>Presenter:</b> click Plan, then Capstone. The point: nobody writes a portfolio from scratch in week 13. It is assembled from work they have already done and been graded on.</p>
+  <div class="row"><button class="btn" type="button" data-go="6">Wrap up →</button><button class="btn ghost" type="button" data-go="4">← Back</button></div>
 </section>
 
 <!-- END -->
-<section class="screen" id="s5" aria-labelledby="h4">
+<section class="screen" id="s6" aria-labelledby="h4">
   <p class="eyebrow">THAT WAS ONE MODULE</p>
   <h1 id="h4">Perspective first, then practice</h1>
   <p class="lede">ALH 4101 teaches students to see a problem through every chair at the table. ALH 4105 hands them the decision, twelve times, on the MAP-IT spine. The Decision Log shows how their thinking changed.</p>
@@ -336,7 +393,7 @@ a.btn{text-decoration:none;display:inline-block}
     <div><b>See (4101)</b><span>Community Lens: one problem, every profession’s view.</span></div>
     <div><b>Decide (4105)</b><span>Every choice names who it affects in the Rivera-Washington family.</span></div>
     <div><b>Log (4105)</b><span>The Decision Hub captures the reasoning plus a required currency check.</span></div>
-    <div><b>Build (4105)</b><span>Each entry feeds the Final Portfolio and the Coalition Briefing.</span></div>
+    <div><b>Build (4105)</b><span>Twelve modules become one portfolio, presented as a Coalition Briefing.</span></div>
   </div>
   <div class="row">
     <a class="btn" href="../">Open the full Module 8 simulation</a>
@@ -360,25 +417,25 @@ a.btn{text-decoration:none;display:inline-block}
   ];
   var $=function(id){return document.getElementById(id)};
   var live=$("live"), current=0, done={}, lastChoice=null;
-  var NAMES=["Start","Stop 1, ALH 4101 team","Stop 2, ALH 4105 table","Stop 3, The decision","Stop 4, The Decision Hub","Wrap-up"];
+  var NAMES=["Start","Stop 1, ALH 4101 team","Stop 2, ALH 4105 table","Stop 3, The decision","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
   // Paste the Module 1 Community Lens link here (flashmedia URL) to show its button on stop 1.
   var LENS_URL="";
+  // Lines from the ALH 4101 Community Lens intro, "What Is Health — and Why Does Perspective Matter?"
   var PEOPLE={
-    avery:["Dr. Patricia Avery","Physician","Convenes the team and narrates. She frames the problem and pushes the group to a decision.","Clinical risk and the big picture: what is at stake for the patient and for the community."],
-    marcus:["Marcus Collins","Certified Medical Assistant (CMA)","Runs the clinic side: intake, scheduling, referrals and follow-through.","Workflow: where patients get lost between a referral and an appointment."],
-    jordan:["Jordan Kim","Dietitian / Nutritionist","Brings food, nutrition and lifestyle-change expertise to every plan.","What a family can realistically buy, cook and sustain, not just what the guideline says."],
-    nova:["Nova Patel","Registered Dental Hygienist (RDH)","At the table every module, even when she doesn’t speak. She is part of the team.","Oral health as a window on chronic disease, and the prevention visits people actually keep."],
-    elena:["Elena Petrova","Respiratory Therapist","Brings the breathing and environment view to the team’s problems.","Air quality, housing and work conditions that shape lung health."],
-    alicia:["Alicia Reyes","Physical Therapist Assistant (PTA)","Brings function and mobility into every plan.","What a person can physically do, and how activity fits into real life."],
-    rosa:["Rosa Medina","Community health worker, Riverside Flats","An outside partner, not a default member. The team has to invite her in.","Trust and access: what the neighborhood knows that the clinic doesn’t."]
+    avery:["Dr. Patricia Avery","Physician · looks for patterns","And I look for patterns. Who is affected? Where are disparities emerging? What systems are influencing outcomes?",true],
+    marcus:["Marcus Collins, CMA","Clinical focus","Health means stability to me. Controlled conditions. No acute flare-ups.",true],
+    jordan:["Jordan Kim","Behavioral / nutrition lens","Access to food. Cultural habits. Long-term behavior patterns.",true],
+    nova:["Nova Patel, RDH","Dental hygiene","Nova sits at the table in every module, even when she doesn’t speak. She is part of the team.",false],
+    elena:["Elena Petrova, RT","Environmental awareness","I think about exposure. Housing. Air quality. Environmental risk factors.",true],
+    alicia:["Alicia Reyes, PTA","Functional lens","I look at independence. Mobility. Can someone function in daily life?",true]
   };
 
   function go(n){
     document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
     $("s"+n).classList.add("on");
-    if(current>=1&&current<=4&&n>current)done[current]=true;
+    if(current>=1&&current<=5&&n>current)done[current]=true;
     current=n;
-    for(var i=1;i<=4;i++){var li=$("st"+i);li.className=(i===n?"on":(done[i]?"done":""));if(i===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");}
+    for(var i=1;i<=5;i++){var li=$("st"+i);li.className=(i===n?"on":(done[i]?"done":""));if(i===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");}
     var a=$("avAudio"); if(n!==2&&a&&!a.paused)a.pause();
     live.textContent=NAMES[n];
     var h=$("s"+n).querySelector("h1,h2"); if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
@@ -387,6 +444,7 @@ a.btn{text-decoration:none;display:inline-block}
   document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(+b.getAttribute("data-go"));});
 
   // 4101 seats
+  var seen={};
   if(LENS_URL){var ll=$("lensLink");ll.href=LENS_URL;ll.hidden=false;}
   document.querySelectorAll(".seatbtn").forEach(function(b){
     b.addEventListener("click",function(){
@@ -395,9 +453,10 @@ a.btn{text-decoration:none;display:inline-block}
       var d=PEOPLE[b.getAttribute("data-p")], L=$("lens"); L.innerHTML="";
       var lab=document.createElement("p");lab.className="lab";lab.textContent=d[1].toUpperCase();
       var h=document.createElement("h3");h.textContent=d[0];
-      var p1=document.createElement("p");p1.innerHTML="<b>At the table:</b> ";p1.appendChild(document.createTextNode(d[2]));
-      var p2=document.createElement("p");p2.innerHTML="<b>Lens:</b> ";p2.appendChild(document.createTextNode(d[3]));
-      L.appendChild(lab);L.appendChild(h);L.appendChild(p1);L.appendChild(p2);
+      var q=document.createElement("p");q.className=d[3]?"say":"";q.textContent=d[3]?"“"+d[2]+"”":d[2];
+      L.appendChild(lab);L.appendChild(h);L.appendChild(q);
+      seen[b.getAttribute("data-p")]=true;
+      if(Object.keys(seen).length>=3){$("averyClose").hidden=false;}
     });
   });
 
@@ -431,6 +490,40 @@ a.btn{text-decoration:none;display:inline-block}
   }
   $("retry").addEventListener("click",function(){$("result").hidden=true;$("ask").hidden=false;$("conseq").hidden=true;$("bubble").hidden=false;box.querySelector(".choice").focus();});
 
+  // hub: live checks (same Module 8 rules as the real Decision Hub)
+  function flags(){
+    var pr=vals("pred"),en=vals("enab"),rn=vals("rein"),gEl=document.querySelector('input[name="gap"]:checked'),g=gEl?gEl.value:"",iv=$("intv").value,fl=[];
+    if(g==="Enabling"&&iv==="Teaching or informing")fl.push("You named an enabling gap but your intervention mainly teaches. Teaching addresses predisposing factors. What changes access, cost or skills?");
+    if(g==="Reinforcing"&&iv==="Teaching or informing")fl.push("You named a reinforcing gap but the intervention mainly teaches. What keeps the behavior going after the session ends?");
+    if(iv==="Teaching or informing")fl.push("The Kim review pooled only knowledge outcomes. Knowledge gains do not show that behavior changed (see also the Rich card).");
+    if(pr.length+en.length+rn.length===0)fl.push("You selected no factors. Which ones shape this behavior in the case?");
+    if(en.length>0&&g==="Predisposing")fl.push("You listed enabling barriers but named predisposing as the biggest gap. Explain why beliefs outweigh the access problems you listed.");
+    var box=$("flags");box.innerHTML="";
+    if(!fl.length){var ok=document.createElement("div");ok.className="okmsg";ok.textContent="No mismatches flagged. That does not mean the choices are right; check the evidence below.";box.appendChild(ok);}
+    fl.forEach(function(t){var d=document.createElement("div");d.className="flag2";d.textContent=t;box.appendChild(d);});
+  }
+  $("hubForm").addEventListener("change",flags);
+
+  // portfolio phases
+  var PH=[
+    ["MOBILIZE · MODULES 1–2","Foundations, partners and pathways",["Choose a priority population and life stage","Map partners and the prevention pathway","Deliverable: the Mobilize section draft"]],
+    ["ASSESS · MODULES 3–6","The Lifespan Risk Assessment Framework",["Layer 1: population and risk profile (Module 3)","Layer 2: screening and early detection (Module 4)","Layer 3: genetic modifiers (Module 5)","Visual risk algorithm closes the phase and completes Sections II and III (Module 6)"]],
+    ["PLAN · MODULES 7–10","Prevention strategy, behavior change, context and communication",["Section IV: Prevention Strategy &amp; Anticipatory Guidance, begun with the logic model (Module 7)","Behavior Change Layer Addendum: the PER work you just saw (Module 8)","Implementation Context Map (Module 9)","Section VI: Communication Strategy (Module 10)"]],
+    ["IMPLEMENT · MODULE 11","The Implementation Plan",["Roles, tasks, timeline and resources","Fidelity safeguards and contextual fit","Digital platforms and tools used to deliver and monitor it"]],
+    ["TRACK · MODULE 12","Evaluation and sustainability",["Section VII: Evaluation Framework","Measurable indicators tied to the logic model","Sustainability plan"]],
+    ["CAPSTONE · WEEKS 13–15","Assemble, revise, present",["Week 13: assemble all seven sections and self-audit against the rubric","Week 14: peer review and revision","Week 15: Coalition Briefing and final portfolio submission","The exported Decision Log goes in as evidence of the reasoning behind the plan"]]
+  ];
+  document.querySelectorAll(".ph").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".ph").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      var d=PH[+b.getAttribute("data-ph")],L=$("phDetail");
+      L.innerHTML='<p class="lab"></p><h3></h3><ul></ul>';
+      L.querySelector(".lab").textContent=d[0];L.querySelector("h3").textContent=d[1];
+      var ul=L.querySelector("ul");d[2].forEach(function(t){var li=document.createElement("li");li.innerHTML=t;ul.appendChild(li);});
+    });
+  });
+
   // hub
   function vals(n){return Array.prototype.map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(x){return x.value});}
   $("hubForm").addEventListener("submit",function(e){
@@ -441,7 +534,7 @@ a.btn{text-decoration:none;display:inline-block}
     if(why.length<10)miss.push("your reasoning"); if(!yr)miss.push("the evidence year"); if(found.length<10)miss.push("what you found in the currency check");
     if(miss.length){err.textContent="Still needed: "+miss.join(", ")+".";return;}
     err.textContent="";
-    var rows=[["Case","Carmen Rivera, 72 · target behavior: completes the DPP"],["Predisposing",vals("pred").join("; ")||"none selected"],["Enabling",vals("enab").join("; ")||"none selected"],["Reinforcing",vals("rein").join("; ")||"none selected"],["Biggest gap",gap],["Reasoning",why],["Currency check","Evidence year(s): "+yr+". "+found]];
+    var rows=[["Case","Carmen Rivera, 72 · target behavior: completes the DPP"],["Predisposing",vals("pred").join("; ")||"none selected"],["Enabling",vals("enab").join("; ")||"none selected"],["Reinforcing",vals("rein").join("; ")||"none selected"],["Biggest gap",gap],["Intervention mainly works by",$("intv").value],["Reasoning",why],["Currency check","Evidence year(s): "+yr+". "+found]];
     if(lastChoice!==null)rows.splice(1,0,["Table decision","Option "+"ABC"[lastChoice]+(CHOICES[lastChoice].ok?" (matched the team’s call)":" (revised after feedback)")]);
     var dl=$("entry"); dl.innerHTML="";
     rows.forEach(function(r){var dt=document.createElement("dt");dt.textContent=r[0];var dd=document.createElement("dd");dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
@@ -451,7 +544,8 @@ a.btn{text-decoration:none;display:inline-block}
     var lg=$("log"); lg.hidden=false; live.textContent="Saved to the Decision Log. Progress: 1 of 12 modules."; lg.focus();
   });
 
-  $("restart").addEventListener("click",function(){done={};document.querySelectorAll(".seatbtn").forEach(function(x){x.setAttribute("aria-pressed","false")});lastChoice=null;$("log").hidden=true;$("retry").click();go(0);});
+  flags();
+  $("restart").addEventListener("click",function(){done={};document.querySelectorAll(".ph").forEach(function(x){x.setAttribute("aria-pressed","false")});seen={};$("averyClose").hidden=true;document.querySelectorAll(".seatbtn").forEach(function(x){x.setAttribute("aria-pressed","false")});lastChoice=null;$("log").hidden=true;$("retry").click();go(0);});
 })();
 </script>
 </body>
