@@ -118,7 +118,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .entry dd{margin:2px 0 0;font-size:.88rem}
 pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:12px;font-size:.78rem;white-space:pre-wrap;color:#222;max-height:220px;overflow:auto}
 /* 4101 seats */
-.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
 .seatbtn{font:inherit;background:var(--inset);border:2px solid transparent;border-top:4px solid var(--c);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--body)}
 .seatbtn img,.seatbtn i{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--c);display:block;margin:0 auto}
 .seatbtn i{display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--raised)}
@@ -158,6 +158,13 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .facbox{background:#fff;border:1px solid var(--panel-line);border-left:6px solid #e0b65a;border-radius:8px;padding:14px 18px;margin-top:16px}
 .facbox ul{margin:0;padding-left:20px;font-size:.88rem}
 .facbox li{margin:4px 0}
+.seatbtn.off{cursor:default;opacity:.55}
+.seatbtn.off:hover{border-color:transparent;border-top-color:var(--c);background:var(--inset)}
+#marcusSeat{box-shadow:0 0 0 3px var(--marcus)}
+.lab41{font-size:.78rem;letter-spacing:.1em;font-weight:700;color:var(--label);margin:20px 0 0}
+.note41{font-size:.85rem;color:var(--label);margin:8px 0 0}
+.q41{font-weight:700;color:var(--ink-h);margin:14px 0 10px}
+#m41 .choices{margin-bottom:12px}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -185,7 +192,7 @@ a.btn{text-decoration:none;display:inline-block}
 <header>
   <div class="brand">BRIDGEWELL COMMUNITY HEALTH · FACULTY TOUR<b>ALH 4101 → ALH 4105: from perspectives to practice</b></div>
   <ol class="steps" aria-label="Tour progress">
-    <li id="st1">1 · ALH 4101 team</li><li id="st2">2 · ALH 4105 table</li><li id="st3">3 · The decision</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
+    <li id="st1">1 · ALH 4101 community</li><li id="st2">2 · ALH 4105 patient</li><li id="st3">3 · The decision</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
   </ol>
   <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Full screen</button>
 </header>
@@ -212,36 +219,28 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 1: ALH 4101 -->
 <section class="screen" id="s1" aria-labelledby="h41">
-  <p class="eyebrow">STOP 1 OF 5 · ALH 4101 COMMUNITY HEALTH PERSPECTIVES</p>
-  <h2 id="h41">Meet the team before you work with them</h2>
-  <p class="lede" style="font-size:1rem">ALH 4101 introduces Bridgewell Community Health. In every topic, a <b style="color:#fff">Community Lens</b> shows the team reacting to one health issue from their own professions. Students don’t role-play the jobs. They observe how the same problem looks from each chair.</p>
-  <div class="seats" role="group" aria-label="Seats at the Bridgewell table">
-    <button type="button" class="seatbtn" data-p="avery" style="--c:#e0b65a" aria-pressed="false"><img src="../assets/avery.png" alt=""><b>Dr. Avery</b><span>Physician</span></button>
-    <button type="button" class="seatbtn" data-p="marcus" style="--c:var(--marcus)" aria-pressed="false"><img src="../assets/marcus.png" alt=""><b>Marcus</b><span>CMA</span></button>
-    <button type="button" class="seatbtn" data-p="jordan" style="--c:var(--jordan)" aria-pressed="false"><img src="../assets/jordan.png" alt=""><b>Jordan</b><span>Nutritionist</span></button>
-    <button type="button" class="seatbtn" data-p="nova" style="--c:var(--nova)" aria-pressed="false"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></button>
-    <button type="button" class="seatbtn" data-p="elena" style="--c:var(--elena)" aria-pressed="false"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></button>
-    <button type="button" class="seatbtn" data-p="alicia" style="--c:var(--alicia)" aria-pressed="false"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></button>
+  <p class="eyebrow">STOP 1 OF 5 · ALH 4101 · LIFESTYLE AND CHRONIC DISEASE (ASSESS)</p>
+  <h2 id="h41">Spot the risk in the community</h2>
+  <p class="lede" style="font-size:1rem">“Chronic disease doesn’t begin with a diagnosis. It begins with patterns.” In each ALH 4101 simulation, students step into the Bridgewell team’s experiences, recognize subtle clues, and assess what they mean for long-term health in the community.</p>
+  <p class="lab41">CLICK A TEAM MEMBER TO BEGIN</p>
+  <div class="seats" role="group" aria-label="Bridgewell team">
+    <div class="seatbtn off" style="--c:var(--alicia)"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></div>
+    <div class="seatbtn off" style="--c:var(--nova)"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></div>
+    <div class="seatbtn off" style="--c:var(--jordan)"><img src="../assets/jordan.png" alt=""><b>Jordan</b><span>Nutritionist</span></div>
+    <button type="button" class="seatbtn" id="marcusSeat" style="--c:var(--marcus)" aria-expanded="false" aria-controls="m41"><img src="../assets/marcus.png" alt=""><b>Marcus</b><span>CMA · start here</span></button>
+    <div class="seatbtn off" style="--c:var(--elena)"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></div>
   </div>
-  <div class="lens" id="lens" aria-live="polite">
-    <p class="lab">DR. AVERY ASKS THE TEAM</p>
-    <p class="say">“What is health? Not the textbook definition. Your professional definition.”</p>
-    <p style="font-size:.85rem;color:var(--ink-soft)">Select a seat to hear each answer.</p>
+  <p class="note41">Every team member has a scenario in the course. For the demo, sit with Marcus.</p>
+  <div class="lens" id="m41" hidden>
+    <p class="lab">MARCUS · URGENT CARE</p>
+    <p class="say">“I see patients who come in for small issues — headaches, stomach bugs, minor injuries — but the patterns underneath worry me. People working double shifts, skipping meals, sleeping 4–5 hours, relying on energy drinks, and putting off follow-up care because they can’t miss work. Individually, these habits don’t seem urgent. But together, they’re early warning signs for long-term problems like hypertension, diabetes, and chronic stress-related conditions.”</p>
+    <p class="q41">Which early warning sign is MOST important for Marcus to assess further?</p>
+    <div class="choices" id="c41"></div>
+    <div id="fb41" hidden tabindex="-1"></div>
   </div>
-  <div class="lens close" id="averyClose" hidden>
-    <p class="lab">DR. AVERY</p>
-    <p class="say">“None of you are wrong. But each of you sees health through a different lens.”</p>
-    <p style="font-size:.9rem">In the Community Lens, the student’s job is to <b>observe</b>: what is each person prioritizing, and what might be missing? Then the branching scenarios ask them to make calls at the <b>community</b> level. In ALH 4105, the same team works one family’s case, and every decision feeds the student’s <b>own plan</b>.</p>
-  </div>
-  <div class="lens close" style="border-left-color:var(--jordan)">
-    <p class="lab">BRIDGEWELL IN ACTION · A VIDEO FOR EVERY ALH 4101 SIMULATION · EXAMPLE: LIFESTYLE AND CHRONIC DISEASE</p>
-    <p class="say">“Each member of the Bridgewell team has begun noticing subtle warning signs in their patients, hints that risk is building long before a diagnosis appears.”</p>
-    <p style="font-size:.9rem">Every ALH 4101 simulation has a Bridgewell in Action video, questions and branching scenarios. Dr. Avery sets up the problem; students connect each team member’s clues to the determinants they have studied, then reflect: <i>Which early warning sign did you find most meaningful, and how might a similar pattern appear in your chosen community?</i></p>
-  </div>
-  <p class="tip"><b>Presenter:</b> click Marcus, Elena and Alicia; same question, three different answers. Dr. Avery’s wrap-up appears after the third seat. The same six people carry into ALH 4105.</p>
   <div class="row">
     <a class="btn ghost" id="lensLink" hidden target="_blank" rel="noopener">▶ See it in ALH 4101 (Rise)</a>
-    <button class="btn" type="button" data-go="2">Now put them to work in ALH 4105 →</button>
+    <button class="btn" type="button" data-go="2">Now one patient, in ALH 4105 →</button>
     <button class="btn ghost" type="button" data-go="0">← Back</button>
   </div>
 </section>
@@ -252,8 +251,8 @@ a.btn{text-decoration:none;display:inline-block}
   <div class="narr">
     <img src="../assets/avery.png" alt="Dr. Patricia Avery">
     <div>
-      <h2 id="h1">Same team, and now a family</h2>
-      <p style="color:var(--quote);margin:0 0 6px">New in ALH 4105: the Rivera-Washington family. Each team member carries one family member through the course. In Module 8, Dr. Avery opens the meeting:</p>
+      <h2 id="h1">Same team, same risk, one patient</h2>
+      <p style="color:var(--quote);margin:0 0 6px">ALH 4105 adds the Rivera-Washington family. Carmen has prediabetes, the kind of risk Marcus was spotting, and she was referred to the Diabetes Prevention Program. In Module 8, Dr. Avery opens the meeting:</p>
       <p class="quote">“A plan names what a program will do. It does not explain why anyone will show up. Six weeks ago we built a strategy we were proud of. Today, four of twenty-three referred patients are enrolled — and the woman whose case started all of this still hasn’t gone.”</p>
       <div class="audio">
         <audio id="avAudio" controls preload="none" src="../assets/audio/avery_intro_m8.mp3" aria-label="Dr. Avery’s Module 8 introduction"></audio>
@@ -269,7 +268,6 @@ a.btn{text-decoration:none;display:inline-block}
     <div class="seat" role="listitem" style="--c:var(--nova)"><img src="../assets/nova.png" alt=""><b>Nova</b><span>RDH</span></div>
     <div class="seat" role="listitem" style="--c:var(--elena)"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></div>
   </div>
-  <p class="tip"><b>Presenter:</b> play about 20 seconds of audio. Same team students met in ALH 4101, but now each one is assigned a family member and a problem to solve. Perspective becomes applied practice.</p>
   <div class="row"><button class="btn" type="button" data-go="3">Sit with Alicia →</button><button class="btn ghost" type="button" data-go="1">← Back</button></div>
 </section>
 
@@ -289,7 +287,6 @@ a.btn{text-decoration:none;display:inline-block}
         <p class="lab">QUESTION</p>
         <h2 class="q" id="h2q">Carmen’s words: “I figured I’d get it too; maybe there’s nothing I can do.” Which factor is this, and why does it matter?</h2>
         <div class="choices" id="choices"></div>
-        <p class="tip" style="background:#fff;color:#333;border-color:var(--alicia)"><b style="color:#7a3a05">Presenter:</b> ask the room to vote A, B or C by show of hands before you click.</p>
       </div>
       <div id="result" hidden tabindex="-1">
         <p class="lab">FEEDBACK</p>
@@ -427,7 +424,6 @@ a.btn{text-decoration:none;display:inline-block}
     <button type="button" class="ph cap" data-ph="5" aria-pressed="false"><b>Capstone</b><span>Weeks 13–15</span></button>
   </div>
   <div class="lens" id="phDetail" aria-live="polite"><p class="lab">THE PORTFOLIO</p><h3>Hybrid Lifespan Health Assessment &amp; Promotion Plan</h3><p>Seven sections, built a piece at a time across the term, plus the Decision Log as evidence of how the student reasoned.</p></div>
-  <p class="tip"><b>Presenter:</b> click Plan, then Capstone. The point: nobody writes a portfolio from scratch in week 13. It is assembled from work they have already done and been graded on.</p>
   <div class="row"><button class="btn" type="button" data-go="6">Wrap up →</button><button class="btn ghost" type="button" data-go="4">← Back</button></div>
 </section>
 
@@ -437,7 +433,7 @@ a.btn{text-decoration:none;display:inline-block}
   <h1 id="h4">Perspective first, then practice</h1>
   <p class="lede">Both courses follow MAP-IT. ALH 4101 works it at the community level and teaches students to see a problem from every chair at the table. ALH 4105 applies it to one family and each student’s own population, twelve times. The Decision Log shows how their thinking changed.</p>
   <div class="loop">
-    <div><b>See (4101)</b><span>Community Lens: one problem, every profession’s view.</span></div>
+    <div><b>Spot (4101)</b><span>Assess risk across a community, through each team member’s eyes.</span></div>
     <div><b>Decide (4105)</b><span>Every choice names who it affects in the Rivera-Washington family.</span></div>
     <div><b>Log (4105)</b><span>The Decision Hub captures the reasoning plus a required currency check.</span></div>
     <div><b>Build (4105)</b><span>Twelve modules become one portfolio, presented as a Coalition Briefing.</span></div>
@@ -464,18 +460,10 @@ a.btn{text-decoration:none;display:inline-block}
   ];
   var $=function(id){return document.getElementById(id)};
   var live=$("live"), current=0, done={}, lastChoice=null;
-  var NAMES=["Start","Stop 1, ALH 4101 team","Stop 2, ALH 4105 table","Stop 3, The decision","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
+  var NAMES=["Start","Stop 1, ALH 4101 community","Stop 2, ALH 4105 patient","Stop 3, The decision","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
   // Link for the "See it in ALH 4101" button on stop 1 (Rise: Lifestyle and Chronic Disease).
   var LENS_URL="https://share.articulate.com/6B-f7HwkBRffmfj0-M5vx";
-  // Lines from the ALH 4101 Community Lens intro, "What Is Health — and Why Does Perspective Matter?"
-  var PEOPLE={
-    avery:["Dr. Patricia Avery","Physician · looks for patterns","And I look for patterns. Who is affected? Where are disparities emerging? What systems are influencing outcomes?",true],
-    marcus:["Marcus Collins, CMA","Clinical focus","Health means stability to me. Controlled conditions. No acute flare-ups.",true],
-    jordan:["Jordan Kim","Behavioral / nutrition lens","Access to food. Cultural habits. Long-term behavior patterns.",true],
-    nova:["Nova Patel, RDH","Dental hygiene","Nova sits at the table in every module, even when she doesn’t speak. She is part of the team.",false],
-    elena:["Elena Petrova, RT","Environmental awareness","I think about exposure. Housing. Air quality. Environmental risk factors.",true],
-    alicia:["Alicia Reyes, PTA","Functional lens","I look at independence. Mobility. Can someone function in daily life?",true]
-  };
+
 
   function go(n){
     document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
@@ -490,21 +478,25 @@ a.btn{text-decoration:none;display:inline-block}
   }
   document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(+b.getAttribute("data-go"));});
 
-  // 4101 seats
-  var seen={};
+  // 4101: Marcus scenario (ALH 4101 Lifestyle and Chronic Disease)
   if(LENS_URL){var ll=$("lensLink");ll.href=LENS_URL;ll.hidden=false;}
-  document.querySelectorAll(".seatbtn").forEach(function(b){
-    b.addEventListener("click",function(){
-      document.querySelectorAll(".seatbtn").forEach(function(x){x.setAttribute("aria-pressed","false")});
-      b.setAttribute("aria-pressed","true");
-      var d=PEOPLE[b.getAttribute("data-p")], L=$("lens"); L.innerHTML="";
-      var lab=document.createElement("p");lab.className="lab";lab.textContent=d[1].toUpperCase();
-      var h=document.createElement("h3");h.textContent=d[0];
-      var q=document.createElement("p");q.className=d[3]?"say":"";q.textContent=d[3]?"“"+d[2]+"”":d[2];
-      L.appendChild(lab);L.appendChild(h);L.appendChild(q);
-      seen[b.getAttribute("data-p")]=true;
-      if(Object.keys(seen).length>=3){$("averyClose").hidden=false;}
+  var C41=[
+    {t:"Chronic sleep deprivation linked to work stress and irregular schedules",ok:true,fb:"Consistently poor sleep tied to high stress is a major early predictor for cardiovascular and metabolic disease."},
+    {t:"Preference for energy drinks",ok:false,fb:"Not quite. The energy drinks are a symptom of the pattern; the sleep loss and stress underneath carry the long-term risk."},
+    {t:"The number of urgent care visits",ok:false,fb:"Not quite. Visit frequency matters, but here the underlying lifestyle pattern is more telling."}
+  ];
+  $("marcusSeat").addEventListener("click",function(){var m=$("m41");m.hidden=false;this.setAttribute("aria-expanded","true");$("c41").querySelector(".choice").focus();});
+  C41.forEach(function(c,i){
+    var bt=document.createElement("button");bt.type="button";bt.className="choice";bt.setAttribute("data-l","ABC"[i]);
+    bt.innerHTML='<span class="sr">Option '+"ABC"[i]+': </span>';bt.appendChild(document.createTextNode(c.t));
+    bt.addEventListener("click",function(){
+      var f=$("fb41");f.hidden=false;f.className="chosen "+(c.ok?"ok":"no");f.innerHTML="";
+      var v=document.createElement("span");v.className="verdict";v.textContent=c.ok?"✓ CORRECT":"✗ NOT QUITE";
+      var t=document.createElement("span");t.textContent=c.fb;f.appendChild(v);f.appendChild(t);
+      if(c.ok){var k=document.createElement("p");k.className="take";k.style.marginBottom="0";k.textContent="You selected the key early warning sign affecting long-term health risk.";f.appendChild(k);}
+      live.textContent=(c.ok?"Correct. ":"Not quite. ")+c.fb;f.focus();
     });
+    $("c41").appendChild(bt);
   });
 
   // transcript
@@ -591,7 +583,7 @@ a.btn{text-decoration:none;display:inline-block}
   });
 
   flags();
-  $("restart").addEventListener("click",function(){done={};document.querySelectorAll(".ph").forEach(function(x){x.setAttribute("aria-pressed","false")});seen={};$("averyClose").hidden=true;document.querySelectorAll(".seatbtn").forEach(function(x){x.setAttribute("aria-pressed","false")});lastChoice=null;$("log").hidden=true;$("retry").click();go(0);});
+  $("restart").addEventListener("click",function(){done={};document.querySelectorAll(".ph").forEach(function(x){x.setAttribute("aria-pressed","false")});$("m41").hidden=true;$("fb41").hidden=true;lastChoice=null;$("log").hidden=true;$("retry").click();go(0);});
 })();
 </script>
 </body>
