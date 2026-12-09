@@ -175,6 +175,8 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-soft);font-size:.8rem}
 .sameq{margin:14px 0 0;padding:12px 16px;border-radius:8px;background:var(--raised);color:var(--quote);font-size:.98rem}
 .sameq b{color:#fff}
+.def{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--inset);border-left:4px solid var(--accent-light);font-size:.92rem;color:var(--quote)}
+.def b{color:#fff}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -207,7 +209,7 @@ a.btn{text-decoration:none;display:inline-block}
 <header>
   <div class="brand">BRIDGEWELL COMMUNITY HEALTH · FACULTY TOUR<b>ALH 4101 → ALH 4105: from perspectives to practice</b></div>
   <ol class="steps" aria-label="Tour progress">
-    <li id="st1">1 · ALH 4101 community</li><li id="st2">2 · ALH 4105 patient</li><li id="st3">3 · The decision</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
+    <li id="st1">1 · 4101 simulation</li><li id="st2">2 · 4105 family</li><li id="st3">3 · 4105 Table</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
   </ol>
   <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Full screen</button>
 </header>
@@ -221,9 +223,9 @@ a.btn{text-decoration:none;display:inline-block}
       <h1 id="h0">Same team, two courses</h1>
       <p class="lede">Both courses use the same Bridgewell team and the MAP-IT framework. ALH 4101 spots chronic-disease risk across a community. ALH 4105 takes that risk to one patient and into each student’s own plan. Five stops, about five minutes.</p>
       <ul class="map">
-        <li><b>1 · ALH 4101</b> Spot the risk in a community, one team member at a time.</li>
-        <li><b>2 · ALH 4105</b> Same team, now a family. Carmen hasn’t enrolled.</li>
-        <li><b>3 · Decide</b> One real question from Module 8. You vote.</li>
+        <li><b>1 · 4101 simulation</b> Spot the risk in a community, one team member at a time.</li>
+        <li><b>2 · 4105 family</b> Same team, now a family. Carmen hasn’t enrolled.</li>
+        <li><b>3 · 4105 Table</b> One real decision from Module 8. You vote.</li>
         <li><b>4 · Hub</b> The student makes the decision their own, with evidence.</li>
         <li><b>5 · Portfolio</b> How twelve modules become one plan.</li>
       </ul>
@@ -235,9 +237,10 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 1: ALH 4101 -->
 <section class="screen" id="s1" aria-labelledby="h41">
-  <p class="eyebrow">STOP 1 OF 5 · ALH 4101 · LIFESTYLE AND CHRONIC DISEASE (ASSESS)</p>
+  <p class="eyebrow">STOP 1 OF 5 · ALH 4101 · BRIDGEWELL SIMULATION: LIFESTYLE AND CHRONIC DISEASE</p>
   <h2 id="h41">Spot the risk in the community</h2>
   <p class="lede" style="font-size:1rem">“Chronic disease doesn’t begin with a diagnosis — it begins with patterns.” Students step into each Bridgewell team member’s experience, recognize subtle clues, and begin assessing what they mean for long-term health in the community.</p>
+  <p class="def"><b>Bridgewell simulation (ALH 4101):</b> one in every topic. The team members each share what they’re seeing in the community, and students answer, with branching follow-ups.</p>
   <p class="lab41">CLICK A TEAM MEMBER TO BEGIN</p>
   <div class="seats" role="group" aria-label="Bridgewell team">
     <button type="button" class="seatbtn" data-sc="alicia" style="--c:var(--alicia)" aria-pressed="false" aria-controls="sc41"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></button>
@@ -266,6 +269,7 @@ a.btn{text-decoration:none;display:inline-block}
       <button class="btn ghost" type="button" id="vidSwap" aria-controls="introVid">▶ Watch the full introduction (3:20)</button>
     </div>
   </div>
+  <p class="def"><b>Bridgewell Table (ALH 4105):</b> one in every module. Dr. Avery convenes the team around a Rivera-Washington family problem, and students take a team member’s seat to make the calls.</p>
   <div class="m8">
     <img src="../assets/scenes/carmen.jpeg" alt="Carmen Rivera">
     <div>
@@ -288,7 +292,7 @@ a.btn{text-decoration:none;display:inline-block}
     </div>
     <div class="pane">
       <div id="ask">
-        <p class="lab">STOP 3 OF 5 · ALH 4105 · PREDISPOSING FACTORS</p>
+        <p class="lab">STOP 3 OF 5 · ALH 4105 · THE BRIDGEWELL TABLE, MODULE 8</p>
         <p class="ctx">The intrapersonal influences (knowledge, beliefs, perceived susceptibility, self-efficacy, cultural frameworks) that shape whether a person is motivated to act, before any external condition applies.</p>
         <p class="lab">QUESTION</p>
         <h2 class="q" id="h2q">Carmen’s words: “I figured I’d get it too; maybe there’s nothing I can do.” Which factor is this, and why does it matter?</h2>
@@ -312,7 +316,7 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s4" aria-labelledby="h3">
   <p class="eyebrow">STOP 4 OF 5 · ALH 4105 · THE DECISION HUB</p>
   <h2 id="h3">The Decision Hub: now it’s the student’s turn</h2>
-  <p class="lede" style="font-size:1rem">The simulation showed a decision, with feedback. The Hub is a short worksheet where students make that kind of decision themselves and back it with evidence. It never scores anything. This is the Module 8 version.</p>
+  <p class="lede" style="font-size:1rem">The Bridgewell Table showed a decision, with feedback. The Hub is a short worksheet where students make that kind of decision themselves and back it with evidence. It never scores anything. This is the Module 8 version.</p>
   <ol class="howto" aria-label="How students use the Hub">
     <li><b>Pick a case</b><span>A family member or their own population</span></li>
     <li><b>Answer</b><span>The module’s question</span></li>
@@ -384,7 +388,7 @@ a.btn{text-decoration:none;display:inline-block}
       <ul>
         <li>Each module assignment asks students to attach their exported log. Nothing new to set up.</li>
         <li>Grade it with the Decision Hub row on that assignment’s rubric.</li>
-        <li>Look at the reasoning and the use of evidence, not whether the answer matches the simulation. Students may be working on their own population.</li>
+        <li>Look at the reasoning and the use of evidence, not whether the answer matches the Bridgewell Table. Students may be working on their own population.</li>
         <li>Check that the currency check is specific. It’s self-reported.</li>
       </ul>
     </div>
@@ -414,7 +418,7 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s6" aria-labelledby="h4">
   <p class="eyebrow">THAT WAS ONE MODULE</p>
   <h1 id="h4">Perspective first, then practice</h1>
-  <p class="lede">Both courses follow MAP-IT. ALH 4101 works it at the community level and teaches students to see a problem from every chair at the table. ALH 4105 applies it to one family and each student’s own population, twelve times. The Decision Log shows how their thinking changed.</p>
+  <p class="lede">Both courses follow MAP-IT. ALH 4101 works it at the community level and teaches students to see a problem through every team member’s eyes. ALH 4105 applies it to one family and each student’s own population, twelve times. The Decision Log shows how their thinking changed.</p>
   <div class="loop">
     <div><b>Spot (4101)</b><span>Assess risk across a community, through each team member’s eyes.</span></div>
     <div><b>Decide (4105)</b><span>Every choice names who it affects in the Rivera-Washington family.</span></div>
@@ -422,7 +426,7 @@ a.btn{text-decoration:none;display:inline-block}
     <div><b>Build (4105)</b><span>Twelve modules become one portfolio, presented as a Coalition Briefing.</span></div>
   </div>
   <div class="row">
-    <a class="btn" href="../">Open the full Module 8 simulation</a>
+    <a class="btn" href="../">Open the full Module 8 Bridgewell Table</a>
     <a class="btn ghost" href="https://jdotyseriousplay.github.io/synthesis-hub/v2/">Open the real Decision Hub</a>
     <button class="btn ghost" type="button" id="restart">↺ Start over</button>
   </div>
@@ -443,7 +447,7 @@ a.btn{text-decoration:none;display:inline-block}
   ];
   var $=function(id){return document.getElementById(id)};
   var live=$("live"), current=0, done={}, lastChoice=null;
-  var NAMES=["Start","Stop 1, ALH 4101 community","Stop 2, ALH 4105 patient","Stop 3, The decision","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
+  var NAMES=["Start","Stop 1, ALH 4101 Bridgewell simulation","Stop 2, ALH 4105 family","Stop 3, ALH 4105 Bridgewell Table","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
   // Link for the "See it in ALH 4101" button on stop 1 (Rise: Lifestyle and Chronic Disease).
   var LENS_URL=""; // add the polished ALH 4101 Rise link here to show the button on stop 1
 
