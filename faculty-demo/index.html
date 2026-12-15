@@ -185,6 +185,16 @@ legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-so
 .line .said{margin:2px 0 0;font-style:italic;color:var(--quote);font-size:.95rem}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.line{animation:none}}
+.purpose{margin:14px 0 0;max-width:820px}
+.purpose summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:999px;border:1px solid var(--accent-light);color:var(--accent-light);background:transparent}
+.purpose summary::-webkit-details-marker{display:none}
+.purpose summary::before{content:"?";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-light);color:var(--stage);font-size:.75rem;font-weight:800}
+.purpose[open] summary::before{content:"\2212"}
+.purpose summary:hover,.purpose summary:focus-visible{background:var(--raised);color:#fff}
+.purpose .pbody{margin-top:10px;padding:12px 16px;border-radius:8px;background:var(--inset);border-left:4px solid var(--accent-light);font-size:.92rem;color:var(--quote)}
+.purpose .pbody p{margin:0}
+.purpose .pbody p+p{margin-top:8px}
+.purpose .pbody b{color:#fff}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -248,6 +258,7 @@ a.btn{text-decoration:none;display:inline-block}
   <p class="eyebrow">STOP 1 OF 5 · ALH 4101 · COMMUNITY LENS AND BRIDGEWELL SIMULATION</p>
   <h2 id="h41">Spot the risk in the community</h2>
   <p class="lede" style="font-size:1rem">In every ALH 4101 topic, students first listen in as the team talks an issue through in the Community Lens. Then they do the Bridgewell simulation and make the calls.</p>
+  <div id="p41a">
   <div class="lens8">
     <p class="lab41">FIRST, THE COMMUNITY LENS · CONVERSATION 8: REGIONAL HEALTH PROMOTION PROGRAMS</p>
     <p class="def" style="margin-top:6px">The Bridgewell team is gathered in their usual corner conference room — coffee, half-charged tablets, and a spreadsheet or two. Today’s focus: What’s already happening in the region to address rising health concerns?</p>
@@ -256,8 +267,15 @@ a.btn{text-decoration:none;display:inline-block}
       <button class="btn" type="button" id="lensNext">Next speaker →</button>
       <button class="btn ghost" type="button" id="lensAll">Show the whole conversation</button>
     </div>
+    <details class="purpose"><summary>Purpose of the Community Lens</summary><div class="pbody"><p><b>For students:</b> Students hear the team talk one issue through, each from their own profession, before they make any decisions. It sets up the topic for the simulation that follows.</p><p><b>For you:</b> It opens every ALH 4101 topic and is ready to go, so you don’t need a lecture to set up the issue.</p></div></details>
   </div>
-  <p class="lab41" style="margin-top:26px">THEN, THE BRIDGEWELL SIMULATION · LIFESTYLE AND CHRONIC DISEASE</p>
+  <div class="row">
+    <button class="btn" type="button" id="to41b">Next: the Bridgewell simulation →</button>
+    <button class="btn ghost" type="button" data-go="0">← Back</button>
+  </div>
+  </div>
+  <div id="p41b" hidden>
+  <p class="lab41">THEN, THE BRIDGEWELL SIMULATION · LIFESTYLE AND CHRONIC DISEASE</p>
   <p class="def"><b>Bridgewell simulation (ALH 4101):</b> one in every topic. The team members each share what they’re seeing in the community, and students answer, with branching follow-ups.</p>
   <p class="note41" style="margin-top:8px">“Chronic disease doesn’t begin with a diagnosis — it begins with patterns.” Click a team member to begin.</p>
   <div class="seats" role="group" aria-label="Bridgewell team">
@@ -271,7 +289,8 @@ a.btn{text-decoration:none;display:inline-block}
   <div class="row">
     <a class="btn ghost" id="lensLink" hidden target="_blank" rel="noopener">▶ See it in ALH 4101 (Rise)</a>
     <button class="btn" type="button" data-go="2">Now the close-up: ALH 4105 →</button>
-    <button class="btn ghost" type="button" data-go="0">← Back</button>
+    <button class="btn ghost" type="button" id="to41a">← Back to the Community Lens</button>
+  </div>
   </div>
 </section>
 
@@ -474,6 +493,7 @@ a.btn{text-decoration:none;display:inline-block}
     document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
     $("s"+n).classList.add("on");
     if(current>=1&&current<=5&&n>current)done[current]=true;
+    if(n===1)show41(current===2);
     current=n;
     for(var i=1;i<=5;i++){var li=$("st"+i);li.className=(i===n?"on":(done[i]?"done":""));if(i===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");}
     var a=$("introVid"); if(n!==2&&a&&!a.paused)a.pause();
@@ -482,6 +502,10 @@ a.btn{text-decoration:none;display:inline-block}
     window.scrollTo(0,0);
   }
   document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(+b.getAttribute("data-go"));});
+  // stop 1 has two pages: the Community Lens, then the Bridgewell simulation
+  function show41(sim){$("p41a").hidden=sim;$("p41b").hidden=!sim;}
+  $("to41b").addEventListener("click",function(){show41(true);live.textContent="Stop 1, the Bridgewell simulation";var h=$("p41b").querySelector(".lab41");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0);});
+  $("to41a").addEventListener("click",function(){show41(false);live.textContent="Stop 1, the Community Lens";var h=$("h41");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0);});
 
   // stop 2: switch between the 30-second clip and the full intro video
   (function(){
