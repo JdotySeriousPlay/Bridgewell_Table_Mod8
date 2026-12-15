@@ -185,6 +185,22 @@ legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-so
 .line .said{margin:2px 0 0;font-style:italic;color:var(--quote);font-size:.95rem}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.line{animation:none}}
+
+.purpose{margin:14px 0 0;max-width:820px}
+.purpose summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:999px;border:1px solid var(--accent-light);color:var(--accent-light);background:transparent}
+.purpose summary::-webkit-details-marker{display:none}
+.purpose summary::before{content:"?";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-light);color:var(--stage);font-size:.75rem;font-weight:800}
+.purpose[open] summary::before{content:"\2212"}
+.purpose summary:hover,.purpose summary:focus-visible{background:var(--raised);color:#fff}
+.purpose .pbody{margin-top:10px;padding:12px 16px;border-radius:8px;background:var(--inset);border-left:4px solid var(--accent-light);font-size:.92rem;color:var(--quote)}
+.purpose .pbody p{margin:0}
+.purpose .pbody p+p{margin-top:8px}
+.purpose .pbody b{color:#fff}
+.pane .purpose summary{border-color:var(--accent);color:var(--accent)}
+.pane .purpose summary::before{background:var(--accent);color:#fff}
+.pane .purpose summary:hover,.pane .purpose summary:focus-visible{background:#fbf3f5;color:var(--accent-hover)}
+.pane .purpose .pbody{background:#fff;border-left-color:var(--accent);color:var(--ink)}
+.pane .purpose .pbody b{color:var(--ink-h)}
 /* end */
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 .loop div{background:var(--inset);border-radius:10px;padding:16px;border-top:4px solid var(--accent-light)}
@@ -256,6 +272,7 @@ a.btn{text-decoration:none;display:inline-block}
       <button class="btn" type="button" id="lensNext">Next speaker →</button>
       <button class="btn ghost" type="button" id="lensAll">Show the whole conversation</button>
     </div>
+    <details class="purpose"><summary>Purpose of the Community Lens</summary><div class="pbody"><p><b>For students:</b> Before they make any decisions, students listen in as the team talks one issue through. Each person speaks from their own profession, so students hear how a PTA, a hygienist, a nutritionist, a medical assistant and a respiratory therapist see the same problem. It sets up the topic and the ideas the simulation will ask them to use.</p><p><b>For you:</b> It opens every ALH 4101 topic and is ready to go, so you don’t need a lecture to set up the issue. It also works as a discussion starter, for example: whose view was closest to your own profession?</p></div></details>
   </div>
   <p class="lab41" style="margin-top:26px">THEN, THE BRIDGEWELL SIMULATION · LIFESTYLE AND CHRONIC DISEASE</p>
   <p class="def"><b>Bridgewell simulation (ALH 4101):</b> one in every topic. The team members each share what they’re seeing in the community, and students answer, with branching follow-ups.</p>
@@ -321,6 +338,7 @@ a.btn{text-decoration:none;display:inline-block}
         <div class="chosen" id="chosen"><span class="verdict" id="verdict"></span><span id="chosenText"></span></div>
         <p class="fb" id="fbText"></p>
         <p class="take" id="take" hidden></p>
+        <details class="purpose"><summary>Purpose of the Bridgewell Table</summary><div class="pbody"><p><b>For students:</b> Students take a team member’s seat and make a call on a family problem. A wrong answer shows what happens to the family member, not just a red X, so the consequence is easy to remember.</p><p><b>For you:</b> The Table gives the feedback itself. It’s the practice round that sets up the Decision Hub, where students make the decision on their own.</p></div></details>
         <div class="row">
           <button class="btn ghost" type="button" id="retry">Try another answer</button>
           <button class="btn" type="button" data-go="4">Log the reasoning →</button>
