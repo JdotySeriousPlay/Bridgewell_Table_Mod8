@@ -23,11 +23,11 @@ html,body{margin:0;background:var(--backdrop);font-family:var(--sans);color:var(
 #app{max-width:1180px;margin:24px auto;background:var(--stage);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden}
 #app:fullscreen{max-width:none;margin:0;border-radius:0;overflow:auto}
 header{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-header .brand{color:var(--label);font-size:.72rem;letter-spacing:.08em;flex:1;min-width:190px}
+header .brand{color:var(--label);font-size:.7rem;letter-spacing:.06em;flex:1;min-width:170px}
 header .brand b{color:var(--title);letter-spacing:0;font-size:1rem;display:block}
-.steps{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .steps li{white-space:nowrap}
-.steps li{font-size:.76rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--label)}
+.steps li{font-size:.74rem;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--label)}
 .steps li.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .steps li.done{border-color:var(--jordan);color:#bfe3c5}
 .steps li.done::before{content:"✓ "}
@@ -184,6 +184,12 @@ legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-so
 .def b{color:#fff}
 .lens8{margin-top:0}
 .hub41{margin-top:24px}
+.hubwhat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+.hubwhat>div{background:var(--inset);border-radius:10px;padding:12px 14px;border-top:3px solid var(--accent-light)}
+.hubwhat .k{font-size:.72rem;letter-spacing:.1em;font-weight:700;color:var(--accent-light);margin:0 0 6px}
+.hubwhat p:not(.k){margin:0;font-size:.88rem;line-height:1.45;color:var(--quote)}
+@media (max-width:900px){.hubwhat{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.hubwhat{grid-template-columns:1fr}}
 .hub41 .lab41{margin:0 0 8px}
 .hubsteps{list-style:none;counter-reset:h;padding:0;margin:12px 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .hubsteps li{counter-increment:h;background:var(--inset);border-radius:8px;padding:10px 12px;font-size:.88rem;color:var(--quote);line-height:1.4}
@@ -383,7 +389,13 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s5" aria-labelledby="h3">
   <p class="eyebrow">STOP 5 OF 6 · ALH 4105 · THE DECISION HUB</p>
   <h2 id="h3">The Decision Hub: Now It’s the Student’s Turn</h2>
-  <p class="lede" style="font-size:1rem">The Bridgewell Table showed a decision, with feedback. The Decision Hub is a short worksheet where students make that kind of decision themselves and back it with evidence. It never scores anything. This is the Module 8 version. (It is separate from the ALH 4101 Simulation Hub, which asks different questions.)</p>
+  <p class="lede" style="font-size:1rem">The Bridgewell Table showed a decision, with feedback. The Decision Hub is where students make that kind of decision themselves and back it with evidence. This is the Module 8 version.</p>
+  <div class="hubwhat" aria-label="What the Decision Hub is">
+    <div><p class="k">WHAT IT IS</p><p>“A reasoning space, not a calculator.” The Hub never scores a choice. Students make choices, read the evidence behind them, and write down their decision and why.</p></div>
+    <div><p class="k">EVERY MODULE</p><p>One per module, each with its own lens question. Students pick a case (a Rivera-Washington family member or their own population), check the evidence cards, and log the decision.</p></div>
+    <div><p class="k">WHAT FACULTY GET</p><p>Students export the Decision Log and attach it to the module assignment. Faculty grade the Decision Hub Check: the reasoning, not the answer.</p></div>
+    <div><p class="k">NOT THE 4101 HUB</p><p>The ALH 4101 Simulation Hub tests theories and barriers to build a lifespan plan. The 4105 Decision Hub asks students to defend one decision with evidence.</p></div>
+  </div>
   <ol class="howto" aria-label="How students use the Hub">
     <li><b>Pick a case</b><span>A family member or their own population</span></li>
     <li><b>Answer</b><span>The module’s question</span></li>
