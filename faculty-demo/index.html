@@ -182,7 +182,17 @@ legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-so
 .sameq b{color:#fff}
 .def{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--inset);border-left:4px solid var(--accent-light);font-size:.92rem;color:var(--quote)}
 .def b{color:#fff}
-.lens8{margin-top:18px}
+.lens8{margin-top:0}
+.cols41{display:grid;grid-template-columns:1fr;gap:26px;margin-top:22px}
+.col41{display:flex;flex-direction:column;min-width:0}
+.col41 .lab41{margin:0 0 10px;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center;line-height:1.5}
+.col41 .lab41 .n41{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;letter-spacing:0;font-size:.9rem}
+.col41 .lab41 br{display:none}
+.col41 .lab41 small{grid-column:2;font-size:.8rem;letter-spacing:0;font-weight:600;color:var(--quote);text-transform:none}
+.col41 .def{margin:0}
+.sim41 .seats{grid-template-columns:repeat(3,1fr);margin-top:12px}
+.sim41 .seatbtn img{width:60px;height:60px}
+@media (min-width:900px){.cols41{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:12px 26px}.col41{display:contents}.lens8>*{grid-column:1}.sim41>*{grid-column:2}.col41>.lab41{grid-row:1;margin:0}.col41>.def{grid-row:2}.col41>.rest41{grid-row:3}.lens8 .convo{max-height:330px}}
 .convo{display:grid;gap:8px;margin-top:10px;max-height:420px;overflow:auto}
 .line{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;background:var(--inset);border-radius:10px;padding:10px 12px;border-left:5px solid var(--c);animation:fadeUp .35s ease both}
 .line img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--c)}
@@ -222,7 +232,7 @@ a.btn{text-decoration:none;display:inline-block}
 <header>
   <div class="brand">BRIDGEWELL COMMUNITY HEALTH · FACULTY TOUR<b>ALH 4101 + ALH 4105: one place, two lenses</b></div>
   <ol class="steps" aria-label="Tour progress">
-    <li id="st1">1 · ALH 4101</li><li id="st2">2 · 4105 family</li><li id="st3">3 · 4105 Table</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
+    <li id="st1">1 · ALH 4101</li><li id="st2">2 · 4105 Family</li><li id="st3">3 · 4105 Table</li><li id="st4">4 · The Hub</li><li id="st5">5 · Portfolio</li>
   </ol>
   <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Full screen</button>
 </header>
@@ -235,8 +245,8 @@ a.btn{text-decoration:none;display:inline-block}
       <h1 id="h0">Same team, two courses</h1>
       <p class="lede">Same team, same place, two lenses. ALH 4101 is the wide shot: the whole community, through each professional’s eyes. ALH 4105 is the close-up: one family, decision by decision. Each course stands on its own.</p>
       <ul class="map">
-        <li><span class="n">1</span><b>ALH 4101</b><span>Community Lens, then the Bridgewell simulation.</span></li>
-        <li><span class="n">2</span><b>4105 family</b><span>Same team, now a family. Carmen hasn’t enrolled.</span></li>
+        <li><span class="n">1</span><b>ALH 4101</b><span>Community Lens, then the Bridgewell Simulation.</span></li>
+        <li><span class="n">2</span><b>4105 Family</b><span>Same team, now a family. Carmen hasn’t enrolled.</span></li>
         <li><span class="n">3</span><b>4105 Table</b><span>One real decision from Module 8. You vote.</span></li>
         <li><span class="n">4</span><b>The Hub</b><span>The student makes the decision their own, with evidence.</span></li>
         <li><span class="n">5</span><b>Portfolio</b><span>How twelve modules become one plan.</span></li>
@@ -251,18 +261,23 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s1" aria-labelledby="h41">
   <p class="eyebrow">STOP 1 OF 5 · ALH 4101 · COMMUNITY LENS AND BRIDGEWELL SIMULATION</p>
   <h2 id="h41">Spot the risk in the community</h2>
-  <p class="lede" style="font-size:1rem">In every ALH 4101 topic, students first listen in as the team talks an issue through in the Community Lens. Then they do the Bridgewell simulation and make the calls.</p>
-  <div class="lens8">
-    <p class="lab41">FIRST, THE COMMUNITY LENS · CONVERSATION 8: REGIONAL HEALTH PROMOTION PROGRAMS</p>
-    <p class="def" style="margin-top:6px">The Bridgewell team is gathered in their usual corner conference room — coffee, half-charged tablets, and a spreadsheet or two. Today’s focus: What’s already happening in the region to address rising health concerns?</p>
+  <p class="lede" style="font-size:1rem">In every ALH 4101 topic, students first listen in as the team talks an issue through in the Community Lens. Then they do the Bridgewell Simulation and make the calls.</p>
+  <div class="cols41">
+  <div class="lens8 col41">
+    <p class="lab41"><span class="n41">1</span>FIRST, THE COMMUNITY LENS<br><small>Conversation 8: Regional Health Promotion Programs</small></p>
+    <p class="def">The Bridgewell team is gathered in their usual corner conference room — coffee, half-charged tablets, and a spreadsheet or two. Today’s focus: What’s already happening in the region to address rising health concerns?</p>
+    <div class="rest41">
     <div class="convo" id="convo" aria-live="polite"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn" type="button" id="lensNext">Next speaker →</button>
       <button class="btn ghost" type="button" id="lensAll">Show the whole conversation</button>
     </div>
+    </div>
   </div>
-  <p class="lab41" style="margin-top:26px">THEN, THE BRIDGEWELL SIMULATION · LIFESTYLE AND CHRONIC DISEASE</p>
-  <p class="def"><b>Bridgewell simulation (ALH 4101):</b> one in every topic. The team members each share what they’re seeing in the community, and students answer, with branching follow-ups.</p>
+  <div class="sim41 col41">
+  <p class="lab41"><span class="n41">2</span>THEN, THE BRIDGEWELL SIMULATION<br><small>Lifestyle and Chronic Disease</small></p>
+  <p class="def"><b>Bridgewell Simulation (ALH 4101):</b> one in every topic. The team members each share what they’re seeing in the community, and students answer, with branching follow-ups.</p>
+  <div class="rest41">
   <p class="note41" style="margin-top:8px">“Chronic disease doesn’t begin with a diagnosis — it begins with patterns.” Click a team member to begin.</p>
   <div class="seats" role="group" aria-label="Bridgewell team">
     <button type="button" class="seatbtn" data-sc="alicia" style="--c:var(--alicia)" aria-pressed="false" aria-controls="sc41"><img src="../assets/alicia.png" alt=""><b>Alicia</b><span>PTA</span></button>
@@ -272,6 +287,9 @@ a.btn{text-decoration:none;display:inline-block}
     <button type="button" class="seatbtn" data-sc="elena" style="--c:var(--elena)" aria-pressed="false" aria-controls="sc41"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></button>
   </div>
   <div class="lens" id="sc41" hidden tabindex="-1" aria-live="polite"></div>
+  </div>
+  </div>
+  </div>
   <div class="row">
     <a class="btn ghost" id="lensLink" hidden target="_blank" rel="noopener">▶ See it in ALH 4101 (Rise)</a>
     <button class="btn" type="button" data-go="2">Now the close-up: ALH 4105 →</button>
@@ -473,7 +491,7 @@ a.btn{text-decoration:none;display:inline-block}
   ];
   var $=function(id){return document.getElementById(id)};
   var live=$("live"), current=0, done={}, lastChoice=null;
-  var NAMES=["Start","Stop 1, ALH 4101 Bridgewell simulation","Stop 2, ALH 4105 family","Stop 3, ALH 4105 Bridgewell Table","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
+  var NAMES=["Start","Stop 1, ALH 4101 Bridgewell Simulation","Stop 2, ALH 4105 Family","Stop 3, ALH 4105 Bridgewell Table","Stop 4, The Decision Hub","Stop 5, The portfolio","Wrap-up"];
   // Link for the "See it in ALH 4101" button on stop 1 (Rise: Lifestyle and Chronic Disease).
   var LENS_URL=""; // add the polished ALH 4101 Rise link here to show the button on stop 1
 
