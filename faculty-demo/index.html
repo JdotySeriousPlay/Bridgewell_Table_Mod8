@@ -270,15 +270,17 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s1" aria-labelledby="h41">
   <p class="eyebrow">STOP 1 OF 6 · ALH 4101 · COMMUNITY LENS</p>
   <h2 id="h41">Listen In as the Team Talks It Through</h2>
-  <p class="lede" style="font-size:1rem">Every ALH 4101 topic opens with a Community Lens: the team compares what each of them is seeing. This is Conversation 8, Regional Health Promotion Programs.</p>
+  <p class="lede" style="font-size:1rem">Every ALH 4101 topic opens with a Community Lens: the team compares what each of them is seeing. This is Community Lens 6, Early Warning Signs, the Lens for the Lifestyle and Chronic Disease topic.</p>
   <div class="lens8">
-    <p class="def">The Bridgewell team is gathered in their usual corner conference room — coffee, half-charged tablets, and a spreadsheet or two. Today’s focus: What’s already happening in the region to address rising health concerns?</p>
+    <p class="def">Chronic disease rarely begins with a diagnosis. It begins with overlooked patterns — tiny clues hidden in daily routines. Today, the team is comparing what they’ve been seeing in Bridgewell. These early signs help us understand who may be at risk long before symptoms become severe.</p>
     <div class="rest41">
     <div class="convo" id="convo" aria-live="polite"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn" type="button" id="lensNext">Next speaker →</button>
       <button class="btn ghost" type="button" id="lensAll">Show the whole conversation</button>
+      <a class="btn ghost" href="https://flashmedia.sinclair.edu/dl/DEPT/alh/ALH4101/Engage/CommunityLens/Chronic6/index.html" target="_blank" rel="noopener">Hear it with audio ↗</a>
     </div>
+    <p class="def" id="lensReflect" hidden><b>Reflect:</b> Which lifestyle factors or daily challenges do you think play the biggest role in shaping chronic disease in a community — and why?</p>
     </div>
   </div>
   <div class="row">
@@ -538,8 +540,8 @@ a.btn{text-decoration:none;display:inline-block}
     });
   })();
 
-  // 4101 Community Lens 8 (lines from the Engage conversation)
-  var LENS8=[["avery", "Dr. Avery", "Alright team — last week you each dug into our data pretty deeply. Now it’s time to zoom out. What programs are already working in our region? And more importantly, what are they actually doing with their data?"], ["alicia", "Alicia", "I looked at a mobility-focused fall-prevention program in Montgomery County. They use hospital fall-related injury data and EMS lift-assist records to pick target neighborhoods. Honestly? Smart move. No need to guess when the numbers are literally calling for help."], ["marcus", "Marcus", "That’s similar to what I found. The regional diabetes coalition uses county-level A1C trends and food access maps to decide where to place mobile screenings. It’s all about chasing the hotspots — and not waiting for patients to chase us."], ["nova", "Nova", "I follow the Fluoride Varnish Access Initiative. They use insurance claims data and kindergarten screening reports to drive where they send their preventive care vans. One determinant they’re tackling head-on: transportation. If families can’t get to care, they bring care to families."], ["jordan", "Jordan", "I love that. My program tracked food insecurity using the state’s community survey data. They identified pockets with limited grocery access and opened pop-up produce markets. Simple idea. Big impact. Not glamorous… but prevention rarely is."], ["elena", "Elena", "I’m looking at air-quality and asthma programs. They mapped ER visits against traffic corridors and industrial zones. Once they saw the pattern, they started home-based education and free HEPA filter distribution. Classic determinant alignment — environment meets health outcome."], ["avery", "Dr. Avery", "So we’re seeing a theme: data doesn’t sit on a shelf — it drives choices. But none of these programs cover everything. There are still gaps. Missed groups. Untouched determinants."], ["alicia", "Alicia", "In other words: don’t reinvent the wheel… but maybe consider tightening a few bolts."], ["avery", "Dr. Avery", "Exactly. Let’s get to work."]];
+  // 4101 Community Lens 6, Early Warning Signs (lines from the flashmedia page)
+  var LENS8=[["marcus", "Marcus", "I’m seeing patients come in exhausted — not sick enough to miss work, but running on 4 hours of sleep, eating once or twice a day, and depending on caffeine to stay upright. When I ask about follow-ups, they say they ‘can’t afford the time.’ Individually, none of this is alarming… but together, it’s a chronic disease waiting to happen."], ["alicia", "Alicia", "My older adults tell me they’re ‘fine,’ but I’m noticing slower walking speeds, hesitating at curbs, and trouble getting up from chairs. They think it’s just aging — but these are early signs of cardiovascular decline, arthritis progression, or early neuropathy. If we don’t notice the pattern, we miss the chance to intervene early."], ["nova", "Nova", "I’ve been seeing a rise in early gum inflammation and enamel breakdown. Sometimes this shows up long before blood sugar issues are diagnosed. Parents tell me their kids snack on quick foods because it’s all they have time for. The mouth is often the first place systemic problems show up — we just have to recognize it."], ["jordan", "Jordan", "Families I work with want to eat better, but they’re juggling multiple jobs and long commutes. Irregular meals, dehydration, and fast-food dependence aren’t preferences — they’re survival strategies. These patterns lead to obesity, hypertension, and diabetes over time. The early signs are subtle, but they’re everywhere."], ["elena", "Elena", "I’m noticing more people with mild wheezing and shortness of breath during daily tasks. Not enough to trigger an ER visit — but enough to show me something is brewing. Older homes, mold, stress, and smoking in multi-unit buildings all play a part. By the time symptoms get severe, the root causes are deeply embedded."], ["avery", "Dr. Avery", "These early clues show us how lifestyle, environment, and circumstance shape chronic disease long before it appears in medical records. Assessment isn’t just about measuring what’s visible — it’s about recognizing patterns that predict what comes next."]];
   var lensStep=0, COL={avery:"#e0b65a",alicia:"var(--alicia)",marcus:"var(--marcus)",nova:"var(--nova)",jordan:"var(--jordan)",elena:"var(--elena)"};
   function addLine(k){
     var L=LENS8[k],row=document.createElement("div");row.className="line";row.style.setProperty("--c",COL[L[0]]);
@@ -549,8 +551,8 @@ a.btn{text-decoration:none;display:inline-block}
     var q=document.createElement("p");q.className="said";q.textContent=L[2];
     body.appendChild(who);body.appendChild(q);row.appendChild(img);row.appendChild(body);$("convo").appendChild(row);
   }
-  function lensDone(){$("lensNext").hidden=true;$("lensAll").hidden=true;}
-  function lensReset(){$("convo").innerHTML="";lensStep=0;$("lensNext").hidden=false;$("lensAll").hidden=false;addLine(0);lensStep=1;}
+  function lensDone(){$("lensNext").hidden=true;$("lensAll").hidden=true;$("lensReflect").hidden=false;}
+  function lensReset(){$("convo").innerHTML="";$("lensReflect").hidden=true;lensStep=0;$("lensNext").hidden=false;$("lensAll").hidden=false;addLine(0);lensStep=1;}
   $("lensNext").addEventListener("click",function(){if(lensStep<LENS8.length){addLine(lensStep++);}if(lensStep>=LENS8.length)lensDone();});
   $("lensAll").addEventListener("click",function(){while(lensStep<LENS8.length)addLine(lensStep++);lensDone();});
   lensReset();
