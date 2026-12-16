@@ -183,20 +183,12 @@ legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-so
 .def{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--inset);border-left:4px solid var(--accent-light);font-size:.92rem;color:var(--quote)}
 .def b{color:#fff}
 .lens8{margin-top:0}
-.hub41{margin-top:24px}
-.hubwhat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+.hubwhat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 6px}
 .hubwhat>div{background:var(--inset);border-radius:10px;padding:12px 14px;border-top:3px solid var(--accent-light)}
 .hubwhat .k{font-size:.72rem;letter-spacing:.1em;font-weight:700;color:var(--accent-light);margin:0 0 6px}
 .hubwhat p:not(.k){margin:0;font-size:.88rem;line-height:1.45;color:var(--quote)}
-@media (max-width:900px){.hubwhat{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.hubwhat{grid-template-columns:1fr}}
 @media (max-width:480px){.hubwhat{grid-template-columns:1fr}}
-.hub41 .lab41{margin:0 0 8px}
-.hubsteps{list-style:none;counter-reset:h;padding:0;margin:12px 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hubsteps li{counter-increment:h;background:var(--inset);border-radius:8px;padding:10px 12px;font-size:.88rem;color:var(--quote);line-height:1.4}
-.hubsteps li::before{content:counter(h);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.78rem;margin-right:6px}
-.hubsteps b{color:#fff}
-@media (max-width:760px){.hubsteps{grid-template-columns:1fr 1fr}}
-@media (max-width:420px){.hubsteps{grid-template-columns:1fr}}
 .cols41{display:grid;grid-template-columns:1fr;gap:26px;margin-top:22px}
 .col41{display:flex;flex-direction:column;min-width:0}
 .col41 .lab41{margin:0 0 10px;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center;line-height:1.5}
@@ -260,7 +252,7 @@ a.btn{text-decoration:none;display:inline-block}
       <p class="lede">Same team, same place, two lenses. ALH 4101 is the wide shot: the whole community, through each professional’s eyes. ALH 4105 is the close-up: one family, decision by decision. Each course stands on its own.</p>
       <ul class="map">
         <li><span class="n">1</span><b>4101 Lens</b><span>The Community Lens: the team talks an issue through.</span></li>
-        <li><span class="n">2</span><b>4101 Simulation</b><span>The Bridgewell Simulation, then the Simulation Hub.</span></li>
+        <li><span class="n">2</span><b>4101 Simulation</b><span>The Bridgewell Simulation: students spot the risk and make the calls.</span></li>
         <li><span class="n">3</span><b>4105 Family</b><span>Same team, now a family. Carmen hasn’t enrolled.</span></li>
         <li><span class="n">4</span><b>4105 Table</b><span>One real decision from Module 8. You vote.</span></li>
         <li><span class="n">5</span><b>Decision Hub</b><span>The student makes the decision their own, with evidence.</span></li>
@@ -297,7 +289,7 @@ a.btn{text-decoration:none;display:inline-block}
 <section class="screen" id="s2" aria-labelledby="h41s">
   <p class="eyebrow">STOP 2 OF 6 · ALH 4101 · BRIDGEWELL SIMULATION</p>
   <h2 id="h41s">Spot the Risk in the Community</h2>
-  <p class="lede" style="font-size:1rem">Then students do the Bridgewell Simulation and make the calls (this one is Lifestyle and Chronic Disease), and test their thinking in the Simulation Hub.</p>
+  <p class="lede" style="font-size:1rem">Then students do the Bridgewell Simulation and make the calls. This one is Lifestyle and Chronic Disease.</p>
   <p class="def"><b>Bridgewell Simulation (ALH 4101):</b> one in every topic. The team members each share what they’re seeing in the community, and students answer, with branching follow-ups.</p>
   <p class="note41">“Chronic disease doesn’t begin with a diagnosis — it begins with patterns.” Click a team member to begin.</p>
   <div class="seats" role="group" aria-label="Bridgewell team">
@@ -308,17 +300,6 @@ a.btn{text-decoration:none;display:inline-block}
     <button type="button" class="seatbtn" data-sc="elena" style="--c:var(--elena)" aria-pressed="false" aria-controls="sc41"><img src="../assets/elena.png" alt=""><b>Elena</b><span>Respiratory Therapist</span></button>
   </div>
   <div class="lens" id="sc41" hidden tabindex="-1" aria-live="polite"></div>
-  <div class="hub41">
-    <p class="lab41">THEN, THE BRIDGEWELL SIMULATION (LIFESPAN) HUB</p>
-    <p class="def"><b>Simulation Hub (ALH 4101):</b> “A clinical synthesis environment where students integrate behavioral theory, human development research, and genetic risk profiles to design and validate evidence-based health promotion plans across the lifespan.”</p>
-    <ol class="hubsteps">
-      <li><b>Choose</b> a developmental stage and a theoretical framework.</li>
-      <li><b>Adjust</b> the construct sliders.</li>
-      <li><b>Calibrate</b> the biological and preventive profile and the systemic barriers.</li>
-      <li><b>Run</b> the synthesis analysis, then add it to the Master Plan.</li>
-    </ol>
-    <a class="btn ghost" href="https://jdotyseriousplay.github.io/synthesis-hub/" target="_blank" rel="noopener">Open the Simulation Hub ↗</a>
-  </div>
   <div class="row">
     <a class="btn ghost" id="lensLink" hidden target="_blank" rel="noopener">▶ See it in ALH 4101 (Rise)</a>
     <button class="btn" type="button" data-go="3">Now the close-up: ALH 4105 →</button>
@@ -394,7 +375,6 @@ a.btn{text-decoration:none;display:inline-block}
     <div><p class="k">WHAT IT IS</p><p>“A reasoning space, not a calculator.” The Hub never scores a choice. Students make choices, read the evidence behind them, and write down their decision and why.</p></div>
     <div><p class="k">EVERY MODULE</p><p>One per module, each with its own lens question. Students pick a case (a Rivera-Washington family member or their own population), check the evidence cards, and log the decision.</p></div>
     <div><p class="k">WHAT FACULTY GET</p><p>Students export the Decision Log and attach it to the module assignment. Faculty grade the Decision Hub Check: the reasoning, not the answer.</p></div>
-    <div><p class="k">NOT THE 4101 HUB</p><p>The ALH 4101 Simulation Hub tests theories and barriers to build a lifespan plan. The 4105 Decision Hub asks students to defend one decision with evidence.</p></div>
   </div>
   <ol class="howto" aria-label="How students use the Hub">
     <li><b>Pick a case</b><span>A family member or their own population</span></li>
