@@ -23,11 +23,11 @@ html,body{margin:0;background:var(--backdrop);font-family:var(--sans);color:var(
 #app{max-width:1180px;margin:24px auto;background:var(--stage);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden}
 #app:fullscreen{max-width:none;margin:0;border-radius:0;overflow:auto}
 header{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-header .brand{color:var(--label);font-size:.7rem;letter-spacing:.06em;flex:1;min-width:170px}
+header .brand{color:var(--label);font-size:.68rem;letter-spacing:.05em;flex:1;min-width:150px}
 header .brand b{color:var(--title);letter-spacing:0;font-size:1rem;display:block}
 .steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .steps li{white-space:nowrap}
-.steps li{font-size:.74rem;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--label)}
+.steps li{font-size:.72rem;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--label)}
 .steps li.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .steps li.done{border-color:var(--jordan);color:#bfe3c5}
 .steps li.done::before{content:"✓ "}
@@ -144,7 +144,13 @@ pre.export{background:#fff;border:1px dashed #9aa3b2;border-radius:6px;padding:1
 .ev{border:1px solid var(--panel-line);border-radius:8px;padding:10px 12px;font-size:.84rem;margin:8px 0;line-height:1.5}
 .ev .tag{font-size:.7rem;font-weight:700;background:#dde2eb;color:var(--ink-h);border-radius:4px;padding:1px 6px}
 .ev .src{color:var(--ink-label);font-size:.78rem}
-.phasebar{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
+.phasebar{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.fp{margin:18px 0 10px}
+.bp41{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bp41>div{background:var(--inset);border-radius:10px;padding:12px 14px;border-top:3px solid var(--marcus)}
+.bp41 b{display:block;color:#fff;font-size:.98rem;margin-bottom:4px}
+.bp41 span{font-size:.85rem;color:var(--quote);line-height:1.4}
+@media (max-width:760px){.bp41{grid-template-columns:1fr 1fr}}
 .ph{font:inherit;cursor:pointer;background:var(--inset);border:2px solid var(--line);border-radius:10px;padding:14px 8px;color:var(--label);text-align:center}
 .ph b{display:block;color:#fff;font-size:1rem}
 .ph span{font-size:.78rem}
@@ -240,7 +246,7 @@ a.btn{text-decoration:none;display:inline-block}
 <header>
   <div class="brand">BRIDGEWELL COMMUNITY HEALTH · FACULTY TOUR<b>ALH 4101 + ALH 4105: One Place, Two Lenses</b></div>
   <ol class="steps" aria-label="Tour progress">
-    <li id="st1">1 · 4101 Lens</li><li id="st2">2 · 4101 Simulation</li><li id="st3">3 · 4105 Family</li><li id="st4">4 · 4105 Table</li><li id="st5">5 · Decision Hub</li><li id="st6">6 · Portfolio</li>
+    <li id="st1">1 · 4101 Lens</li><li id="st2">2 · 4101 Simulation</li><li id="st3">3 · 4105 Family</li><li id="st4">4 · 4105 Table</li><li id="st5">5 · Decision Hub</li><li id="st6">6 · Final Projects</li>
   </ol>
   <button class="btn ghost" id="fsBtn" type="button" aria-pressed="false">Full screen</button>
 </header>
@@ -258,7 +264,7 @@ a.btn{text-decoration:none;display:inline-block}
         <li><span class="n">3</span><b>4105 Family</b><span>Same team, now a family. Carmen hasn’t enrolled.</span></li>
         <li><span class="n">4</span><b>4105 Table</b><span>One real decision from Module 8: From Strategy to Fit. You vote.</span></li>
         <li><span class="n">5</span><b>Decision Hub</b><span>The student makes the decision their own, with evidence.</span></li>
-        <li><span class="n">6</span><b>Portfolio</b><span>How twelve modules become one plan.</span></li>
+        <li><span class="n">6</span><b>Final Projects</b><span>How each course builds to one plan.</span></li>
       </ul>
       <div class="row"><button class="btn" type="button" data-go="1">Take your seat →</button></div>
     </div>
@@ -462,9 +468,19 @@ a.btn{text-decoration:none;display:inline-block}
 
 <!-- STOP 5: PORTFOLIO -->
 <section class="screen" id="s6" aria-labelledby="h5">
-  <p class="eyebrow">STOP 6 OF 6 · HOW IT COMES TOGETHER</p>
-  <h2 id="h5">Twelve Modules Build One Portfolio</h2>
-  <p class="lede" style="font-size:1rem">Each Bridgewell Table session rehearses a concept with the Rivera-Washington family. Students then apply the same move to <b style="color:#fff">their own chosen population</b> in that module’s portfolio deliverable. Select a phase.</p>
+  <p class="eyebrow">STOP 6 OF 6 · ALH 4101 + ALH 4105 · HOW IT COMES TOGETHER</p>
+  <h2 id="h5">Both Courses Build to One Final Plan</h2>
+  <p class="lede" style="font-size:1rem">In both courses, students build their final project a phase at a time, following MAP-IT.</p>
+  <p class="lab41 fp">ALH 4101 · FINAL PROJECT: HEALTH IN FOCUS – COMMUNITY HEALTH IMPACT BLUEPRINT</p>
+  <div class="bp41">
+    <div><b>Mobilize</b><span>Community Issue Selection + Mobilization Brief</span></div>
+    <div><b>Assess</b><span>Community Health Needs Profile</span></div>
+    <div><b>Plan &amp; Implement</b><span>Initial Intervention Proposal</span></div>
+    <div><b>Track</b><span>Evaluation Plan + Leadership/Ethics Reflection</span></div>
+  </div>
+  <p class="note41">Students revise each draft with instructor feedback, then combine all four into one 5–7 page blueprint for a U.S. community health issue, with an infographic and a pitch.</p>
+  <p class="lab41 fp" style="margin-top:26px">ALH 4105 · PORTFOLIO: HYBRID LIFESPAN HEALTH ASSESSMENT &amp; PROMOTION PLAN</p>
+  <p class="note41" style="margin-top:0">Each Bridgewell Table session rehearses a concept with the Rivera-Washington family. Students then apply the same move to <b style="color:#fff">their own chosen population</b> in that module’s portfolio deliverable. Select a phase.</p>
   <div class="phasebar" role="group" aria-label="MAP-IT phases">
     <button type="button" class="ph" data-ph="0" aria-pressed="false"><b>Mobilize</b><span>Modules 1–2</span></button>
     <button type="button" class="ph" data-ph="1" aria-pressed="false"><b>Assess</b><span>Modules 3–6</span></button>
@@ -510,7 +526,7 @@ a.btn{text-decoration:none;display:inline-block}
   ];
   var $=function(id){return document.getElementById(id)};
   var live=$("live"), current=0, done={}, lastChoice=null;
-  var NAMES=["Start","Stop 1, ALH 4101 Community Lens","Stop 2, ALH 4101 Bridgewell Simulation","Stop 3, ALH 4105 Family","Stop 4, ALH 4105 Bridgewell Table","Stop 5, The Decision Hub","Stop 6, The portfolio","Wrap-up"];
+  var NAMES=["Start","Stop 1, ALH 4101 Community Lens","Stop 2, ALH 4101 Bridgewell Simulation","Stop 3, ALH 4105 Family","Stop 4, ALH 4105 Bridgewell Table","Stop 5, The Decision Hub","Stop 6, Final projects","Wrap-up"];
   // Link for the "See it in ALH 4101" button on stop 1 (Rise: Lifestyle and Chronic Disease).
   var LENS_URL=""; // add the polished ALH 4101 Rise link here to show the button on stop 1
 
