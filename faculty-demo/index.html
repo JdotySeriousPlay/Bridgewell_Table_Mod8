@@ -183,11 +183,13 @@ legend .plain{display:block;font-weight:600;font-style:italic;color:var(--ink-so
 .def{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--inset);border-left:4px solid var(--accent-light);font-size:.92rem;color:var(--quote)}
 .def b{color:#fff}
 .lens8{margin-top:0}
-.hubwhat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 6px}
+.hubwhat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
 .hubwhat>div{background:var(--inset);border-radius:10px;padding:12px 14px;border-top:3px solid var(--accent-light)}
 .hubwhat .k{font-size:.72rem;letter-spacing:.1em;font-weight:700;color:var(--accent-light);margin:0 0 6px}
 .hubwhat p:not(.k){margin:0;font-size:.88rem;line-height:1.45;color:var(--quote)}
-@media (max-width:900px){.hubwhat{grid-template-columns:1fr}}
+@media (max-width:900px){.hubwhat{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.hubwhat{grid-template-columns:1fr}}
+.hubwhat a{color:var(--accent-light);font-weight:600;white-space:nowrap}
 @media (max-width:480px){.hubwhat{grid-template-columns:1fr}}
 .cols41{display:grid;grid-template-columns:1fr;gap:26px;margin-top:22px}
 .col41{display:flex;flex-direction:column;min-width:0}
@@ -373,6 +375,7 @@ a.btn{text-decoration:none;display:inline-block}
   <p class="lede" style="font-size:1rem">The Bridgewell Table showed a decision, with feedback. The Decision Hub is where students make that kind of decision themselves and back it with evidence. This is the Module 8 version.</p>
   <div class="hubwhat" aria-label="What the Decision Hub is">
     <div><p class="k">WHAT IT IS</p><p>“A reasoning space, not a calculator.” The Hub never scores a choice. Students make choices, read the evidence behind them, and write down their decision and why.</p></div>
+    <div><p class="k">IT STARTS WITH THEORY</p><p>Module 1 is health behavior theories. Students pick a theory lens (Theory of Planned Behavior or Health Belief Model), rate each construct for their case, and decide where an intervention should start. <a href="https://jdotyseriousplay.github.io/synthesis-hub/v2/?m=1" target="_blank" rel="noopener">Open Module 1 ↗</a></p></div>
     <div><p class="k">EVERY MODULE</p><p>One per module, each with its own lens question. Students pick a case (a Rivera-Washington family member or their own population), check the evidence cards, and log the decision.</p></div>
     <div><p class="k">WHAT FACULTY GET</p><p>Students export the Decision Log and attach it to the module assignment. Faculty grade the Decision Hub Check: the reasoning, not the answer.</p></div>
   </div>
